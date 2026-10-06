@@ -263,7 +263,7 @@
       "topic": "agent-workflow-design",
       "title": "Agent 工作流设计",
       "status": "pushed",
-      "note": "P6开篇（承接P5巩固）：拆任务、选工具、规划步骤、控制上下文。从简单ReAct升级为可控多步任务流。09-14晚提前生成HTML（0038-agent-workflow-design.html，依据Anthropic Building Effective Agents）。09-19推送。09-29用户回归：38也是兜底虚标，回退pending。10-04 用户确认毕业设计完成，课程真推进，交互推送38课（正式轮），pushed待确认。10-05 cron 第1次提醒（未确认，未推39课）。"
+      "note": "P6开篇（承接P5巩固）：拆任务、选工具、规划步骤、控制上下文。从简单ReAct升级为可控多步任务流。09-14晚提前生成HTML（0038-agent-workflow-design.html，依据Anthropic Building Effective Agents）。09-19推送。09-29用户回归：38也是兜底虚标，回退pending。10-04 用户确认毕业设计完成，课程真推进，交互推送38课（正式轮），pushed待确认。10-05 cron 第1次提醒（未确认，未推39课）。10-06 cron 第2次提醒（未确认，未推39课）。"
     },
     {
       "num": 39,
