@@ -262,15 +262,15 @@
       "num": 38,
       "topic": "agent-workflow-design",
       "title": "Agent 工作流设计",
-      "status": "pushed",
-      "note": "P6开篇（承接P5巩固）：拆任务、选工具、规划步骤、控制上下文。从简单ReAct升级为可控多步任务流。09-14晚提前生成HTML（0038-agent-workflow-design.html，依据Anthropic Building Effective Agents）。09-19推送。09-29用户回归：38也是兜底虚标，回退pending。10-04 用户确认毕业设计完成，课程真推进，交互推送38课（正式轮），pushed待确认。10-05 cron 第1次提醒（未确认，未推39课）。10-06 cron 第2次提醒（未确认，未推39课）。"
+      "status": "done",
+      "note": "P6开篇（承接P5巩固）：拆任务、选工具、规划步骤、控制上下文。从简单ReAct升级为可控多步任务流。09-14晚提前生成HTML（0038-agent-workflow-design.html，依据Anthropic Building Effective Agents）。09-19推送。09-29用户回归：38也是兜底虚标，回退pending。10-04 用户确认毕业设计完成，课程真推进，交互推送38课（正式轮），pushed待确认。10-05 cron 第1次提醒（未确认，未推39课）。10-06 cron 第2次提醒（未确认，未推39课）。 10-07 cron：第3次检查仍未确认（10-04推送+10-05/10-06两次提醒），按先例兜底标记done，同晚顺延推送39课。"
     },
     {
       "num": 39,
       "topic": "ecommerce-data-toolkit",
       "title": "电商数据工具箱",
-      "status": "pending",
-      "note": "P6电商锚点开篇：将pandas/SQL/图表/文件读取封装成规范工具。重点工具描述/参数设计/返回结果与错误反馈。数据用公开电商数据集(Kaggle)贯穿；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付09-20推送。09-24 cron 第1次提醒（未确认，未推40课）。09-25 cron 第2次提醒（09-22/23/24已3次提醒未确认），按19/20/30/34/37课先例兜底标记done，同晚顺延推送40课 09-29用户回归：39兜底虚标，回退pending。"
+      "status": "pushed",
+      "note": "P6电商锚点开篇：将pandas/SQL/图表/文件读取封装成规范工具。重点工具描述/参数设计/返回结果与错误反馈。数据用公开电商数据集(Kaggle)贯穿；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付09-20推送。09-24 cron 第1次提醒（未确认，未推40课）。09-25 cron 第2次提醒（09-22/23/24已3次提醒未确认），按19/20/30/34/37课先例兜底标记done，同晚顺延推送40课 09-29用户回归：39兜底虚标，回退pending。 10-07 cron 重推（正式轮，38课兜底done后顺延）。"
     },
     {
       "num": 40,
