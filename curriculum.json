@@ -318,8 +318,8 @@
       "num": 46,
       "topic": "sql-hands-on-duckdb",
       "title": "SQL实战：用duckdb查真实电商数据",
-      "status": "pending",
-      "note": "选修线一开篇：duckdb让pandas直接跑SQL，54万行贯穿数据集实战SELECT/WHERE/GROUP BY/JOIN/窗口函数入门。补齐课程体系最大缺口；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
+      "status": "pushed",
+      "note": "选修线一开篇：duckdb让pandas直接跑SQL，54万行贯穿数据集实战SELECT/WHERE/GROUP BY/JOIN/窗口函数入门。补齐课程体系最大缺口；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 40课概念过后交互推送（坐实线第二课），待确认"
     },
     {
       "num": 47,
