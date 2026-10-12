@@ -16,6 +16,7 @@ RUNS_DIR = Path(__file__).resolve().parent.parent / "runs"
 MAX_STEPS = 10
 
 # 工具注册表
+# 在TOOL_REGISTRY中添加clean_monthly_trend工具，使其可以被AI调用
 TOOL_REGISTRY = {
     "profile": T.profile,
     "groupby_agg": T.groupby_agg,
@@ -24,6 +25,7 @@ TOOL_REGISTRY = {
     "bar_chart": T.bar_chart,
     "line_chart": T.line_chart,
     "verify": T.verify,
+    "clean_monthly_trend": T.clean_monthly_trend,
 }
 
 # 工具schema定义

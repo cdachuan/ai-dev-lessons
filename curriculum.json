@@ -283,8 +283,8 @@
       "num": 41,
       "topic": "real-world-data-agent",
       "title": "真实世界数据 Agent",
-      "status": "pending",
-      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付"
+      "status": "pushed",
+      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending）"
     },
     {
       "num": 42,
@@ -298,7 +298,7 @@
       "topic": "data-insight-agent-mvp",
       "title": "数据洞察 Agent 原型（求职作品主体）",
       "status": "pushed",
-      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-08晚cron推送（坐实线：40→46→47→48→43→52，前三课当日交互完成，跳过41/42暂缓）"
+      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-08晚cron推送（坐实线：40→46→47→48→43→52，前三课当日交互完成，跳过41/42暂缓） | 10-10 cron 第1次提醒（未确认，未推新课） | 10-11 cron 第2次提醒（未确认，未推新课） | 10-12 cron 第3次提醒（未确认）。作品核心课不自动兜底done（用户09-29对毕业项目虚标的纠正），待用户确认或明确指示"
     },
     {
       "num": 44,
@@ -360,8 +360,8 @@
       "num": 52,
       "topic": "ab-testing",
       "title": "A/B测试全流程：设计/样本量/避坑",
-      "status": "pushed",
-      "note": "选修线二：实验设计/样本量计算/显著性判断/常见坑(偷看结果/辛普森/多重比较)。面试第二硬技能；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-09晚cron推送（第5站）"
+      "status": "done",
+      "note": "选修线二：实验设计/样本量计算/显著性判断/常见坑(偷看结果/辛普森/多重比较)。面试第二硬技能；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-09晚cron推送（第5站） | 10-10 cron 第1次提醒（未确认，未推新课） | 10-11 cron 第2次提醒（未确认，未推新课） | 10-12 cron 第3次检查未确认，按38课先例兜底标记done（概念课）。坐实线6站全部走完"
     },
     {
       "num": 53,
