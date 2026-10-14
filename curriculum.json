@@ -284,7 +284,7 @@
       "topic": "real-world-data-agent",
       "title": "真实世界数据 Agent",
       "status": "pushed",
-      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending） | 10-13 cron 第1次提醒（未确认，未推新课）"
+      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending） | 10-13 cron 第1次提醒（未确认，未推新课） | 10-14 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done）"
     },
     {
       "num": 42,
