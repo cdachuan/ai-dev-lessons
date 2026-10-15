@@ -283,22 +283,22 @@
       "num": 41,
       "topic": "real-world-data-agent",
       "title": "真实世界数据 Agent",
-      "status": "pushed",
-      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending） | 10-13 cron 第1次提醒（未确认，未推新课） | 10-14 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done）"
+      "status": "done",
+      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending） | 10-13 cron 第1次提醒（未确认，未推新课） | 10-14 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-15 cron 第3次未确认，按38课先例兜底标记done（概念课，用户未确认），同晚顺延推送42课"
     },
     {
       "num": 42,
       "topic": "result-verification-self-correction",
       "title": "结果验证与自我修正",
-      "status": "pending",
-      "note": "Agent检查SQL/Python结果、发现空结果或异常值后重试。重点是可落地地完成任务，非追求复杂推理；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付"
+      "status": "pushed",
+      "note": "Agent检查SQL/Python结果、发现空结果或异常值后重试。重点是可落地地完成任务，非追求复杂推理；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-15晚cron推送（41兜底done后顺延，回归curriculum序）"
     },
     {
       "num": 43,
       "topic": "data-insight-agent-mvp",
       "title": "数据洞察 Agent 原型（求职作品主体）",
-      "status": "pushed",
-      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-08晚cron推送（坐实线：40→46→47→48→43→52，前三课当日交互完成，跳过41/42暂缓） | 10-10 cron 第1次提醒（未确认，未推新课） | 10-11 cron 第2次提醒（未确认，未推新课） | 10-12 cron 第3次提醒（未确认）。作品核心课不自动兜底done（用户09-29对毕业项目虚标的纠正），待用户确认或明确指示"
+      "status": "done",
+      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12交互完成：3题评估集(eval_user.py)全PASS(复购62.33%/M1留存19.9%总÷总/2011-11环比16.2%)，小测B；口径追问出真问题：聚合用总÷总不用比率平均、数据两端对称污染(起点假新客/终点假0%)需双向裁剪、verify是运行时Agent卡口非测试裁判(legacy版存档tests/eval_user_legacy_20261012.py)；ReAct主链路未跑(需API key)，留待44课前补"
     },
     {
       "num": 44,
