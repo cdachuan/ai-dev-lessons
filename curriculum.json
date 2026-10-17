@@ -1,4 +1,4 @@
-﻿{
+{
   "meta": {
     "version": 3,
     "created": "2026-07-14",
@@ -291,7 +291,7 @@
       "topic": "result-verification-self-correction",
       "title": "结果验证与自我修正",
       "status": "pushed",
-      "note": "Agent检查SQL/Python结果、发现空结果或异常值后重试。重点是可落地地完成任务，非追求复杂推理；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-15晚cron推送（41兜底done后顺延，回归curriculum序） | 10-16 cron 第1次提醒（未确认，未推新课）"
+      "note": "Agent检查SQL/Python结果、发现空结果或异常值后重试。重点是可落地地完成任务，非追求复杂推理；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-15晚cron推送（41兜底done后顺延，回归curriculum序） | 10-16 cron 第1次提醒（未确认，未推新课） | 10-17 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done）"
     },
     {
       "num": 43,
