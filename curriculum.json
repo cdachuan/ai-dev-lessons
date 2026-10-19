@@ -305,7 +305,7 @@
       "topic": "user-facing-agent-app",
       "title": "面向用户的 Agent 应用",
       "status": "pushed",
-      "note": "Streamlit/简单Web界面、文件上传、会话记录、报告下载。把命令行脚本变成可试用小产品；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-18晚cron推送（42兜底done后顺延，43已done跳过）"
+      "note": "Streamlit/简单Web界面、文件上传、会话记录、报告下载。把命令行脚本变成可试用小产品；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-18晚cron推送（42兜底done后顺延，43已done跳过） | 10-19 cron 第1次提醒（未确认，未推新课）"
     },
     {
       "num": 45,
