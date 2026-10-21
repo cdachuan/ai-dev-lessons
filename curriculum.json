@@ -298,21 +298,21 @@
       "topic": "data-insight-agent-mvp",
       "title": "数据洞察 Agent 原型（求职作品主体）",
       "status": "done",
-      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12交互完成：3题评估集(eval_user.py)全PASS(复购62.33%/M1留存19.9%总÷总/2011-11环比16.2%)，小测B；口径追问出真问题：聚合用总÷总不用比率平均、数据两端对称污染(起点假新客/终点假0%)需双向裁剪、verify是运行时Agent卡口非测试裁判(legacy版存档tests/eval_user_legacy_20261012.py)；ReAct主链路未跑(需API key)，留待44课前补"
+      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12交互完成：3题评估集(eval_user.py)全PASS(复购62.33%/M1留存19.9%总÷总/2011-11环比16.2%)，小测B；口径追问出真问题：聚合用总÷总不用比率平均、数据两端对称污染(起点假新客/终点假0%)需双向裁剪、verify是运行时Agent卡口非测试裁判(legacy版存档tests/eval_user_legacy_20261012.py)；ReAct主链路未跑(需API key)，留待44课前补 | 10-20主链路8步ReAct实证跑通(含verify三连+bar_chart自愈重试)，治本to_jsonable源头洗白落地+eval回归PASS，只剩runs/留痕验证一跑即完整收口"
     },
     {
       "num": 44,
       "topic": "user-facing-agent-app",
       "title": "面向用户的 Agent 应用",
-      "status": "pushed",
-      "note": "Streamlit/简单Web界面、文件上传、会话记录、报告下载。把命令行脚本变成可试用小产品；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-18晚cron推送（42兜底done后顺延，43已done跳过） | 10-19 cron 第1次提醒（未确认，未推新课） | 10-20 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done）"
+      "status": "done",
+      "note": "Streamlit/简单Web界面、文件上传、会话记录、报告下载。把命令行脚本变成可试用小产品；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-18晚cron推送（42兜底done后顺延，43已done跳过） | 10-19 cron 第1次提醒（未确认，未推新课） | 10-20 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-21 cron 第3次未确认，按38课先例兜底标记done（界面课，用户未确认），同晚顺延推送45课"
     },
     {
       "num": 45,
       "topic": "agent-engineering-advanced",
       "title": "Agent 工程化进阶 + 部署",
-      "status": "pending",
-      "note": "配置管理、权限控制、日志、评估集、成本、监控与部署。让数据洞察Agent成为别人可试用、可部署的求职作品。电商经营驾驶舱为P7进阶货，不在P6；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付"
+      "status": "pushed",
+      "note": "配置管理、权限控制、日志、评估集、成本、监控与部署。让数据洞察Agent成为别人可试用、可部署的求职作品。电商经营驾驶舱为P7进阶货，不在P6；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-21晚cron推送（44兜底done后顺延，P6收官课）"
     },
     {
       "num": 46,
