@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "version": 3,
     "created": "2026-07-14",
@@ -339,8 +339,8 @@
       "num": 49,
       "topic": "sql-modeling-basics",
       "title": "数据建模与查询性能入门",
-      "status": "pending",
-      "note": "选修线一延伸：星型模型/维度事实表思想/为什么宽表好查/索引直觉。理解数仓怎么组织数据；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
+      "status": "pushed",
+      "note": "选修线一延伸：星型模型/维度事实表思想/为什么宽表好查/索引直觉。理解数仓怎么组织数据；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-22晚cron推送（45兜底done后选修线一顺延，第1个pending）"
     },
     {
       "num": 50,
