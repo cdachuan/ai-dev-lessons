@@ -1,4 +1,4 @@
-{
+﻿{
   "meta": {
     "version": 3,
     "created": "2026-07-14",
@@ -353,8 +353,8 @@
       "num": 51,
       "topic": "hypothesis-testing",
       "title": "假设检验与置信区间（电商场景）",
-      "status": "pending",
-      "note": "选修线二：p值/显著性/置信区间的直觉理解，电商场景：新页面转化率真的提升了吗；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
+      "status": "pushed",
+      "note": "选修线二：p值/显著性/置信区间的直觉理解，电商场景：新页面转化率真的提升了吗；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-25晚cron推送"
     },
     {
       "num": 52,
