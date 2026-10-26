@@ -43,11 +43,21 @@ with st.sidebar:
         tmp = Path("_uploaded.csv")
         tmp.write_bytes(upload.getvalue())
         st.session_state["upload_path"] = str(tmp)
+        # 【断线A的桥】把上传文件的路径写进环境变量 DATA_PATH ——
+        # tools.py 的 get_data_file() 每次读数据前都会来查这个变量，
+        # 查到就用上传的文件。这一行是"上传的CSV真正被Agent使用"的关键。
+        # 用环境变量而不是函数参数传：所有工具函数零改动，LLM 的工具schema也不用加字段。
+        import os
+        os.environ["DATA_PATH"] = str(tmp)
         st.success(f"已加载: {upload.name}")
     else:
         st.session_state.pop("upload_path", None)
+        # 【断线A的回落】用户撤掉上传时，把环境变量里的路径也清掉——
+        # 否则 DATA_PATH 残留上一个文件，"回落默认数据"就不会发生。
+        import os
+        os.environ.pop("DATA_PATH", None)
         st.caption(f"未上传时使用内置演示数据\n`{DATA_FILE.name}`（54万行UK电商）")
-
+ 
     st.divider()
     st.subheader("会话历史")
     for i, (q, _a, _t) in enumerate(reversed(st.session_state.history)):
@@ -66,8 +76,10 @@ tab_ask, tab_data = st.tabs(["💬 提问", "📁 数据画像"])
 
 with tab_data:
     try:
+        # profile 无参调用：数据源由 get_data_file() 现场决定
+        # （有上传→DATA_PATH 指向上传文件；无上传→默认54万行）
         profile = tools.profile()
-        st.json(profile, expanded=False)
+        st.json(profile, expanded=True)
     except Exception as e:
         st.error(f"数据画像加载失败: {e}")
 
@@ -95,5 +107,14 @@ with tab_ask:
         with st.chat_message("assistant"):
             st.markdown(a)
             if trace:
+                # 【断线B】图表上屏：遍历trace找图表类工具调用，读HTML文件内容内嵌。
+                # 不能用 iframe src 指文件路径——Streamlit没挂静态文件服务，浏览器404；
+                # 必须读文件内容喂给 components.html（import 的 components 就是干这个的）。
+                for step in trace:
+                    if step.get("tool") in ("bar_chart", "line_chart"):
+                        out_file = (step.get("result") or {}).get("data", {}).get("file")
+                        if out_file and Path(out_file).exists():
+                            html_text = Path(out_file).read_text(encoding="utf-8")
+                            components.html(html_text, height=500)
                 with st.expander("🔍 查看推理过程（工具调用留痕）"):
                     st.json(trace, expanded=False)

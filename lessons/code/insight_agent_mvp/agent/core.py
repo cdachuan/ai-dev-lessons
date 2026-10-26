@@ -7,7 +7,8 @@ import json
 import os
 from datetime import datetime
 from pathlib import Path
-
+import pandas as pd
+import numpy as np
 from openai import OpenAI
 
 from . import tools as T
@@ -25,7 +26,6 @@ TOOL_REGISTRY = {
     "bar_chart": T.bar_chart,
     "line_chart": T.line_chart,
     "verify": T.verify,
-    "clean_monthly_trend": T.clean_monthly_trend,
 }
 
 # 工具schema定义
@@ -89,6 +89,18 @@ SYSTEM_PROMPT = (
     "⑤ 如果问题超出数据能回答的范围，直接说缺少什么，不编答案。"
 )
 
+class DateTimeEncoder(json.JSONEncoder):
+    def default(self, o):
+        if isinstance(o, (datetime, np.datetime64)):   # Timestamp是datetime子类，接住
+            return str(o)
+        if isinstance(o, np.integer):                   # numpy的int64
+            return int(o)
+        if isinstance(o, np.floating):                  # numpy的float64
+            return float(o)
+        if isinstance(o, pd.Timestamp):                 # 双保险
+            return str(o)
+        return super().default(o)
+
 
 def run_agent(user_query: str, max_steps: int = MAX_STEPS, verbose: bool = True) -> tuple[str, list]:
     """跑一次完整 ReAct 循环。返回 (答案文本, 过程记录 list)。"""
@@ -127,7 +139,7 @@ def run_agent(user_query: str, max_steps: int = MAX_STEPS, verbose: bool = True)
                           "tool": call.function.name, "args": args, "result": result})
             messages.append({
                 "role": "tool", "tool_call_id": call.id,
-                "content": json.dumps(result, ensure_ascii=False)})
+                "content": json.dumps(result, ensure_ascii=False, cls=DateTimeEncoder)})
 
     return "（达到最大步数仍未给出答案——检查问题是否超出数据能回答的范围）", trace
 
@@ -143,5 +155,5 @@ def save_trace(user_query: str, answer: str, trace: list) -> Path:
         "steps": trace,
     }
     path = RUNS_DIR / fname
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, cls=DateTimeEncoder), encoding="utf-8")
     return path

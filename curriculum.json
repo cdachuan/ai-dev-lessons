@@ -346,8 +346,8 @@
       "num": 50,
       "topic": "stats-thinking",
       "title": "统计思维：分布/波动/异常",
-      "status": "pending",
-      "note": "选修线二开篇：均值vs中位数(呼应右偏GMV)、方差波动、异常检测、为什么小样本会骗人。用贯穿数据集；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
+      "status": "pushed",
+      "note": "选修线二开篇：均值vs中位数(呼应右偏GMV)、方差波动、异常检测、为什么小样本会骗人。用贯穿数据集；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-26晚cron推送（49未确认，选修线二按序号顺延到50）"
     },
     {
       "num": 51,

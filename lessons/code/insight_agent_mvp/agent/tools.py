@@ -11,15 +11,32 @@ import pandas as pd
 
 # 数据文件路径（可通过环境变量DATA_PATH覆盖）
 import os
-DATA_FILE = Path(os.environ.get(
-    "DATA_PATH",
-    str(Path(__file__).resolve().parent.parent.parent.parent.parent / "data" / "ecommerce" / "online_retail_2010_2011.csv")
-))
+
+# 默认数据文件路径（写死兜底：没上传、没设环境变量时用这个）
+DATA_FILE = Path(__file__).resolve().parent.parent.parent.parent.parent / "data" / "ecommerce" / "online_retail_2010_2011.csv"
 
 
-def _load_data():
-    """加载并预处理数据，返回清洗后的DataFrame。"""
-    df = pd.read_csv(DATA_FILE, encoding="utf-8-sig")
+def get_data_file() -> Path:
+    """每次读数据前现场决定用哪个文件（动态数据源的核心）。
+
+    优先级：环境变量 DATA_PATH（app.py 上传时写入）> 写死的默认 DATA_FILE。
+    为什么做成函数而不是模块顶部的常量：
+      DATA_FILE 那种写法在 import 时就把值定死了，之后改环境变量也不会生效；
+      做成函数，每次调用时现场读 os.environ —— app.py 里刚写的 DATA_PATH
+      立刻能被下面的工具函数看到。
+    """
+    env_path = os.environ.get("DATA_PATH")
+    return Path(env_path) if env_path else DATA_FILE
+
+
+def _load_data() -> pd.DataFrame:
+    """加载并预处理数据，返回清洗后的DataFrame。
+    数据源由 get_data_file() 现场决定：
+    - 用户在Web版上传了CSV → app.py 已把路径写进环境变量 DATA_PATH
+    - 没上传 → DATA_PATH 不存在 → 回落默认 DATA_FILE
+    所以本函数不需要 path 参数 —— 调用方（app.py）通过环境变量传话。
+    """
+    df = pd.read_csv(get_data_file(), encoding="utf-8-sig")
     df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"], errors="coerce")
     df = df.dropna(subset=["CustomerID"])
     df["CustomerID"] = df["CustomerID"].astype(int)
@@ -36,18 +53,53 @@ def _load_data():
 
 
 # ============================================================
+# 治本：源头洗白 —— 任何工具返回前，把 pandas/numpy 类型统一转成
+# JSON 原生类型（纯 Python）。出口（core.py 的两处 dumps）从此
+# 不再依赖 cls=DateTimeEncoder 兜底。
+# 规矩：日期→字符串；数字→原生数字（不转字符串，保住数值语义）；
+#       Series→dict；DataFrame→records；其余认识的原样放行。
+# ============================================================
+def to_jsonable(v):
+    """递归洗白：把对象图里所有 pandas/numpy 类型转成 JSON 原生类型。"""
+    import numpy as np
+
+    if isinstance(v, dict):
+        return {str(k): to_jsonable(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)):
+        return [to_jsonable(x) for x in v]
+    if isinstance(v, (pd.Timestamp,)):
+        return str(v)
+    if isinstance(v, pd.Series):
+        return {str(k): to_jsonable(x) for k, x in v.items()}
+    if isinstance(v, pd.DataFrame):
+        return v.astype(object).where(v.notna(), None).to_dict("records")
+    if isinstance(v, (np.integer,)):
+        return int(v)
+    if isinstance(v, (np.floating,)):
+        return float(v)
+    if isinstance(v, np.ndarray):
+        return v.tolist()
+    if isinstance(v, pd.Period):
+        return str(v)
+    return v  # 原生类型原样放行
+
+
+# ============================================================
 # 工具函数：数据画像
 # ============================================================
 
 def profile() -> dict[str, Any]:
     """数据画像：返回表结构、行数、列信息、关键字段取值。
 
+    数据源：get_data_file() 现场决定（上传的CSV 或 默认数据）。
+    不需要 path 参数 —— 上传方(app.py)通过环境变量 DATA_PATH 传话。
+
     Returns:
         {"ok": True, "data": {...}} 或 {"ok": False, "error": "..."}
     """
     try:
         df = _load_data()
-        return {
+        return to_jsonable({
             "ok": True,
             "data": {
                 "行数": len(df),
@@ -56,7 +108,7 @@ def profile() -> dict[str, Any]:
                 "国家取值": df["Country"].unique().tolist()[:10],
                 "前3行": df.head(3).to_dict("records"),
             },
-        }
+        })
     except Exception as e:
         return {"ok": False, "data": None, "error": str(e)}
 
