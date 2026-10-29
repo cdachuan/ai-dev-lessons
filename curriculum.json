@@ -1,402 +1,402 @@
-{
- "meta": {
-  "version": 3,
-  "created": "2026-07-14",
-  "description": "AI应用开发学习课程表 - P1-P4已学完，P5实战篇进行中。2026-09-01方向校准：数分主线强化（SQL/业务指标/分析实战加码），Agent不降级为调包——维持一两个真项目托底（大赛时序负荷预测智能体+毕业项目），原理层以理解讲清为准，不追求从零手搓框架；2026-09-20增补选修线三支(46-57)：SQL与查询工程/统计与实验/Agent深水区，接P6后按序推送",
-  "direction_2026_09": {
-   "primary": "数分强化：按面试考点+实战场景组织（31-34、39-40已覆盖主线）",
-   "secondary": "Agent维持真项目深度，原理层够讲清楚即可，手搓框架类内容降为选学",
-   "rationale": "求职定位=数分为主+能落地Agent的复合差异化；纯Agent赛道非优势位"
+﻿{
+  "meta": {
+    "version": 3,
+    "created": "2026-07-14",
+    "description": "AI应用开发学习课程表 - P1-P4已学完，P5实战篇进行中。2026-09-01方向校准：数分主线强化（SQL/业务指标/分析实战加码），Agent不降级为调包——维持一两个真项目托底（大赛时序负荷预测智能体+毕业项目），原理层以理解讲清为准，不追求从零手搓框架；2026-09-20增补选修线三支(46-57)：SQL与查询工程/统计与实验/Agent深水区，接P6后按序推送",
+    "direction_2026_09": {
+      "primary": "数分强化：按面试考点+实战场景组织（31-34、39-40已覆盖主线）",
+      "secondary": "Agent维持真项目深度，原理层够讲清楚即可，手搓框架类内容降为选学",
+      "rationale": "求职定位=数分为主+能落地Agent的复合差异化；纯Agent赛道非优势位"
+    },
+    "status_legend": {
+      "pending": "尚未推送",
+      "pushed": "已推送，等待用户确认已读",
+      "done": "用户确认已读完，可以推下一课"
+    }
   },
-  "status_legend": {
-   "pending": "尚未推送",
-   "pushed": "已推送，等待用户确认已读",
-   "done": "用户确认已读完，可以推下一课"
-  }
- },
- "lessons": [
-  {
-   "num": 1,
-   "topic": "what-is-ai-model",
-   "title": "什么是 AI 模型",
-   "status": "done"
-  },
-  {
-   "num": 2,
-   "topic": "what-is-api",
-   "title": "什么是 API",
-   "status": "done"
-  },
-  {
-   "num": 3,
-   "topic": "hello-world-deepseek-api",
-   "title": "Hello World — 调一次 DeepSeek API",
-   "status": "done"
-  },
-  {
-   "num": 4,
-   "topic": "what-is-prompt",
-   "title": "什么是 Prompt",
-   "status": "done"
-  },
-  {
-   "num": 5,
-   "topic": "read-file-summarize",
-   "title": "动手写一个能读文件并总结的脚本",
-   "status": "done"
-  },
-  {
-   "num": 6,
-   "topic": "what-is-token",
-   "title": "什么是 Token",
-   "status": "done"
-  },
-  {
-   "num": 7,
-   "topic": "system-prompt-role",
-   "title": "System Prompt 与角色设定",
-   "status": "done"
-  },
-  {
-   "num": 8,
-   "topic": "temperature-params",
-   "title": "Temperature 与参数控制",
-   "status": "done"
-  },
-  {
-   "num": 9,
-   "topic": "rag-intro",
-   "title": "RAG：让 AI 基于你的文档回答",
-   "status": "done"
-  },
-  {
-   "num": 10,
-   "topic": "function-calling",
-   "title": "Function Calling / Tool Use",
-   "status": "done"
-  },
-  {
-   "num": 11,
-   "topic": "daily-summary-script",
-   "title": "搭一个日报自动总结脚本",
-   "status": "done"
-  },
-  {
-   "num": 12,
-   "topic": "excel-extract-script",
-   "title": "搭一个 Excel 数据提取脚本",
-   "status": "done"
-  },
-  {
-   "num": 13,
-   "topic": "multi-source-merge",
-   "title": "搭一个多源信息合并工具",
-   "status": "done"
-  },
-  {
-   "num": 14,
-   "topic": "template-filler",
-   "title": "搭一个模板自动填表脚本",
-   "status": "done"
-  },
-  {
-   "num": 15,
-   "topic": "auto-runner",
-   "title": "搭一个定时任务脚本",
-   "status": "done"
-  },
-  {
-   "num": 16,
-   "topic": "toolkit-integration",
-   "title": "整合：你的小工具箱",
-   "status": "done"
-  },
-  {
-   "num": 17,
-   "topic": "read-clean-data-with-ai",
-   "title": "用 AI 写代码：读取和清洗业务数据",
-   "status": "done",
-   "note": "17+18 合并推送，pandas 基础已过关"
-  },
-  {
-   "num": 18,
-   "topic": "read-clean-data-with-ai",
-   "title": "（并入17）清洗脏数据",
-   "status": "done",
-   "note": "与17合并，内容在同一课"
-  },
-  {
-   "num": 19,
-   "topic": "metrics-and-conclusions",
-   "title": "算指标+下结论：让 AI 帮你分析数据",
-   "status": "done",
-   "note": "P3 真正难点，prompt 设计+AI 推理。08-02 推送，5 次提醒后用户沉默，08-13 兜底标记 done"
-  },
-  {
-   "num": 20,
-   "topic": "visualize-data",
-   "title": "画图：用 matplotlib 可视化数据",
-   "status": "done",
-   "note": "matplotlib 用户没练过，补上。08-13 推送，08-14/15 两次提醒无响应，08-17 兜底标记 done"
-  },
-  {
-   "num": 21,
-   "topic": "p3-integration",
-   "title": "整合：搭一个完整的数据分析流水线",
-   "status": "done",
-   "note": "P3收尾组装课：算->判->画->出报告，一条龙脚本。08-17 推送，08-17 用户确认学完"
-  },
-  {
-   "num": 22,
-   "topic": "agent-architecture",
-   "title": "Agent 入门：从脚本到智能体",
-   "status": "done",
-   "note": "P4开篇：脚本vs智能体，ReAct循环，08-18推送，08-18用户确认学完"
-  },
-  {
-   "num": 23,
-   "topic": "tool-ecosystem",
-   "title": "工具生态：Function Calling 进阶与 MCP",
-   "status": "done",
-   "note": "从单次调用到工具注册，MCP协议入门。08-18推送，08-18用户确认学完。用户纠正：MCP非自己开发只是调用方"
-  },
-  {
-   "num": 24,
-   "topic": "design-ai-workflow",
-   "title": "设计 AI 工作流：从需求到方案",
-   "status": "done",
-   "note": "拆解真实工作问题，选路线，画架构图。08-18推送，08-18用户确认学完"
-  },
-  {
-   "num": 25,
-   "topic": "robustness-and-errors",
-   "title": "让工具可靠：错误处理与鲁棒性",
-   "status": "done",
-   "note": "try/except、重试、降级、日志——从demo到能用的工具。08-20现场推送，用户答对小测B正解确认学完"
-  },
-  {
-   "num": 26,
-   "topic": "capstone-project",
-   "title": "毕业项目：搭一个你自己的 AI 工具",
-   "status": "done",
-   "note": "P4收尾：选一个真实工作问题，从设计到实现到验收。08-20现场推送，用户答对小测B正解确认学完。【用户决定跳过该毕业项目，不落地做作品，直奔P5实战篇】"
-  },
-  {
-   "num": 27,
-   "topic": "fc-hands-on",
-   "title": "Function Calling 实操：从零写一个让大模型调用工具的脚本",
-   "status": "backlog",
-   "note": "P5实战篇开篇：亲手写代码，一个工具一次调用，最小可用Agent | 2026-10-25 规划：Function Calling实操降为backlog——求职锚点对齐度低于统计线，ReAct主链路实操债（43遗留）也在27/28块，用户有空再还"
-  },
-  {
-   "num": 28,
-   "topic": "multi-tool-agent",
-   "title": "多工具 Agent：ReAct 循环的代码实现",
-   "status": "backlog",
-   "note": "注册4个工具，TOOL_REGISTRY字典，for循环+max_steps兜底，AI自主调度。08-24推送 | 2026-10-25 规划：ReAct多工具实操降为backlog，同27"
-  },
-  {
-   "num": 29,
-   "topic": "agent-with-http-api",
-   "title": "接入真实 HTTP API 作为工具",
-   "status": "done",
-   "note": "29课：wttr.in免费天气API，演示timeout/raise_for_status/字段清洗三个必加项，ReAct骨架只改3行。08-26推送，用户答对小测B正解确认学完"
-  },
-  {
-   "num": 30,
-   "topic": "tool-design-and-structured-output",
-   "title": "工具设计与结构化输出",
-   "status": "done",
-   "note": "P5新增（用户补充）：参数校验、JSON Schema、工具返回统一格式、何时该调用工具。从能跑到稳定可控的关键。08-27推送，08-28/29两次提醒无响应，08-31按19/20课先例兜底标记done"
-  },
-  {
-   "num": 31,
-   "topic": "pandas-foundation",
-   "title": "pandas 基础夯实 + 数据分析实战素材",
-   "status": "done",
-   "note": "P5新增连贯课：打牢pandas底子（groupby/merge/透视/清洗）。用真实业务数据（销售/用户增长/电商订单）贯穿，CSV/Excel读取、缺失值/异常值、日期字段、指标口径。核心：Pandas会写≠能回答业务问题。08-31推送，09-01用户答对小测B确认学完"
-  },
-  {
-   "num": 32,
-   "topic": "pandasai-intro",
-   "title": "pandasai：自然语言分析（体验课）",
-   "status": "done",
-   "note": "P5新增连贯课：自然语言一键分析的体验课。注意：不替代pandas——核心仍是能读懂数据、自己写pandas、核验AI生成的结果 09-02推送。09-02现场教学+互动探讨，用户答对小测B确认学完；用户结论：pandasai非数分AI合适形态，已卸载，其价值定位=34课自建Agent的反面教材/过渡样本"
-  },
-  {
-   "num": 33,
-   "topic": "interactive-charting",
-   "title": "pyecharts：交互式图表升级",
-   "status": "done",
-   "note": "P5新增连贯课：从matplotlib升级到交互式图表（pyecharts），接上给领导看、有档次的需求。09-02晚提前生成并交互推送（用户当天想继续学）。09-03 cron 第1次提醒（未确认，未推新课）。09-02晚交互推送+实跑验证，用户答对小测B当场确认done"
-  },
-  {
-   "num": 34,
-   "topic": "agent-data-analysis",
-   "title": "Agent + 数据分析（多工具协作）",
-   "status": "done",
-   "note": "多工具协作：数据读取、分析、图表与结论。用夯实pandas+pandasai，数分+Agent交叉核心课，承接31-33 09-04推送，09-06/09-07两次提醒未确认，09-08按19/20/30课先例兜底标记done。09-02晚交互实跑（Agent带verify核验卡口跑通，ReAct三步正确，修了Series序列化bug），用户提供key临时实跑"
-  },
-  {
-   "num": 35,
-   "topic": "agent-evaluation-and-security",
-   "title": "Agent 评估与安全",
-   "status": "done",
-   "note": "拆分为两课的第一门。评估：为Agent准备固定测试问题集，验证工具选择/答案正确性/失败场景。安全：API key环境变量、输入边界、危险操作确认、成本/调用次数记录。09-08推送（评估台实跑2/4，agent35_eval_demo.py已交付）。09-09第1次提醒未确认，09-10第2次提醒未确认。09-11按19/20/30课先例兜底标记done（用户未确认），同晚顺延推送36课。09-15交互补课（接续34课eval沙箱红线，用户答对小测B确认真学）。09-17 用户确认已读过推送内容、概念过关（自比软件测试/回归测试，判分器+固定考卷理解正确），代码实操未跑，用户选择过概念接36"
-  },
-  {
-   "num": 36,
-   "topic": "deploy-and-launch",
-   "title": "部署与上线",
-   "status": "done",
-   "note": "拆分第二门：把Agent工程化产物从本地demo推到可运行环境。部署方式、环境变量管理、可给别人试用的发布路径。09-11推送（三级阶梯：0元可复现仓库/免费托管平台/国内云；交付模板lessons/code/deploy_kit/已实跑验证，配reference/deploy-checklist）。09-12第1次提醒未确认。09-13第2次提醒未确认。09-14按19/20/30/34/35课先例兜底标记done（用户未确认），同晚顺延推送37课。09-17 用户确认已读过推送内容、概念过关（阶梯0价值最高/六条清单/假装自己是别人），模板实操未做，用户选择过概念接37"
-  },
-  {
-   "num": 37,
-   "topic": "capstone-agent-project",
-   "title": "毕业项目：完整 AI Agent（可展示+可部署）",
-   "status": "done",
-   "note": "P5收尾，简历级产出。成果要可展示：简单网页界面或命令行应用，附README/架构图/示例数据/运行步骤/效果截图或图表。如能部署成别人可试用的小应用，简历价值明显提升。09-14推送（交付 lessons/code/capstone_kit 毕业项目脚手架：main.py + agent/tools.py(5工具含verify) + agent/core.py(ReAct+留痕) + tests/eval.py(固定测试问题集) + 60行示例电商订单。实跑验证：临时目录启动 --selftest 7/7 PASS、无key优雅降级、换目录可跑。38课HTML已提前生成）。09-19第4次提醒无响应兜底标记done，同晚顺延推送38课 09-29用户回归：明确毕业项目未做，37回退为pending待重学。 09-30 cron 重推（重学轮）。10-04 用户确认毕业设计差不多完成、任务都做过，标记done，下次推送进38课。"
-  },
-  {
-   "num": 38,
-   "topic": "agent-workflow-design",
-   "title": "Agent 工作流设计",
-   "status": "done",
-   "note": "P6开篇（承接P5巩固）：拆任务、选工具、规划步骤、控制上下文。从简单ReAct升级为可控多步任务流。09-14晚提前生成HTML（0038-agent-workflow-design.html，依据Anthropic Building Effective Agents）。09-19推送。09-29用户回归：38也是兜底虚标，回退pending。10-04 用户确认毕业设计完成，课程真推进，交互推送38课（正式轮），pushed待确认。10-05 cron 第1次提醒（未确认，未推39课）。10-06 cron 第2次提醒（未确认，未推39课）。 10-07 cron：第3次检查仍未确认（10-04推送+10-05/10-06两次提醒），按先例兜底标记done，同晚顺延推送39课。"
-  },
-  {
-   "num": 39,
-   "topic": "ecommerce-data-toolkit",
-   "title": "电商数据工具箱",
-   "status": "done",
-   "note": "P6电商锚点开篇：将pandas/SQL/图表/文件读取封装成规范工具。重点工具描述/参数设计/返回结果与错误反馈。数据用公开电商数据集(Kaggle)贯穿；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付09-20推送。09-24 cron 第1次提醒（未确认，未推40课）。09-25 cron 第2次提醒（09-22/23/24已3次提醒未确认），按19/20/30/34/37课先例兜底标记done，同晚顺延推送40课 09-29用户回归：39兜底虚标，回退pending。 10-07 cron 重推（正式轮，38课兜底done后顺延）。 | 2026-10-07 用户确认学完：小测答错已纠偏(exclude_returns语义)，动手任务clean_monthly_trend完成并经独立复算验证一致。过程中踩坑：①未看真实数据就写校验(TotalPrice列脑补) ②.dt用于字符串列报错 ③groupby对象与列相乘报(13,2)形状错——均已现场讲解纠正。"
-  },
-  {
-   "num": 40,
-   "topic": "ecommerce-data-analysis",
-   "title": "电商数据分析实战",
-   "status": "done",
-   "note": "用户问题→Agent选工具→分析数据→图表→结论。真实电商数据(Kaggle)贯穿，指标口径/漏斗/转化/复购/RFM。pandas和pyecharts服务于Agent。核心：数据洞察而非只会写SQL；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付。09-25推送。09-29用户回归：40退回pending。10-08【坐实计划启动】用户求职背景明确（2026-10-07被外包方喷节假日加班未报备→跳槽想法；简历为美化的目标画像，RFM/聚类/平台项目均未实操，SQL仅力扣中等，A/B测试不懂），定跳槽坐实线：课程顺序调为40→46→47→48→43→52，目标12月试水投递、1-4月主攻窗口。40课今日交互推送（坐实线第一课，直接对应简历RFM项目坐实）。 | 2026-10-08 用户上班间隙交互过概念：小测答B（正确D，口径核验缺失，39课同类坑复发）；概念过关，实操未跑（用户自定预习实操+回家动手）。下次推送进46课。 | 2026-10-09 实操结课：my_repeat.py算复购率65.57%(4339/2845)，踩坑订单数≠客户数后自纠；双路径交叉验证(groupby+nunique vs drop_duplicates)严丝合缝，验收通过。"
-  },
-  {
-   "num": 41,
-   "topic": "real-world-data-agent",
-   "title": "真实世界数据 Agent",
-   "status": "done",
-   "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending） | 10-13 cron 第1次提醒（未确认，未推新课） | 10-14 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-15 cron 第3次未确认，按38课先例兜底标记done（概念课，用户未确认），同晚顺延推送42课"
-  },
-  {
-   "num": 42,
-   "topic": "result-verification-self-correction",
-   "title": "结果验证与自我修正",
-   "status": "done",
-   "note": "Agent检查SQL/Python结果、发现空结果或异常值后重试。重点是可落地地完成任务，非追求复杂推理；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-15晚cron推送（41兜底done后顺延，回归curriculum序） | 10-16 cron 第1次提醒（未确认，未推新课） | 10-17 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-18 cron 第3次未确认，按38课先例兜底标记done（概念课），同晚顺延推送44课"
-  },
-  {
-   "num": 43,
-   "topic": "data-insight-agent-mvp",
-   "title": "数据洞察 Agent 原型（求职作品主体）",
-   "status": "done",
-   "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12交互完成：3题评估集(eval_user.py)全PASS(复购62.33%/M1留存19.9%总÷总/2011-11环比16.2%)，小测B；口径追问出真问题：聚合用总÷总不用比率平均、数据两端对称污染(起点假新客/终点假0%)需双向裁剪、verify是运行时Agent卡口非测试裁判(legacy版存档tests/eval_user_legacy_20261012.py)；ReAct主链路未跑(需API key)，留待44课前补 | 10-20主链路8步ReAct实证跑通(含verify三连+bar_chart自愈重试)，治本to_jsonable源头洗白落地+eval回归PASS，只剩runs/留痕验证一跑即完整收口"
-  },
-  {
-   "num": 44,
-   "topic": "user-facing-agent-app",
-   "title": "面向用户的 Agent 应用",
-   "status": "done",
-   "note": "Streamlit/简单Web界面、文件上传、会话记录、报告下载。把命令行脚本变成可试用小产品；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-18晚cron推送（42兜底done后顺延，43已done跳过） | 10-19 cron 第1次提醒（未确认，未推新课） | 10-20 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-21 cron 第3次未确认，按38课先例兜底标记done（界面课，用户未确认），同晚顺延推送45课"
-  },
-  {
-   "num": 45,
-   "topic": "agent-engineering-advanced",
-   "title": "Agent 工程化进阶 + 部署",
-   "status": "skipped",
-   "note": "配置管理、权限控制、日志、评估集、成本、监控与部署。让数据洞察Agent成为别人可试用、可部署的求职作品。电商经营驾驶舱为P7进阶货，不在P6；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-21晚cron推送（44兜底done后顺延，P6收官课） | 10-24 cron 提醒（未确认，未推新课） | 2026-10-25 用户明确「不是我的目标」——工程化部署线整体降级的延续，标记skipped不再推送。课程主线指向43作品主体（与求职锚点对齐）。"
-  },
-  {
-   "num": 46,
-   "topic": "sql-hands-on-duckdb",
-   "title": "SQL实战：用duckdb查真实电商数据",
-   "status": "done",
-   "note": "选修线一开篇：duckdb让pandas直接跑SQL，54万行贯穿数据集实战SELECT/WHERE/GROUP BY/JOIN/窗口函数入门。补齐课程体系最大缺口；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 交互推送并过概念（WHERE/HAVING辨析答对），实操未跑"
-  },
-  {
-   "num": 47,
-   "topic": "sql-advanced-patterns",
-   "title": "SQL进阶模式：留存/漏斗/TopN/同环比",
-   "status": "done",
-   "note": "选修线一：窗口函数实战——留存(自join)、漏斗(路径)、TopN per group(ROW_NUMBER)、同环比(LAG)，全部电商业务场景；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 交互推送并过概念：用户窗口函数忘干净，现场重建心智模型（聚合必折叠→OVER免折叠开关→括号=窗口定义→裸列免折叠下才有意义），PARTITION BY vs GROUP BY 辨析走通；小测PARTITION/ORDER题经引导自答。实操未跑"
-  },
-  {
-   "num": 48,
-   "topic": "text-to-sql-agent",
-   "title": "Text-to-SQL Agent：让LLM写SQL你来验",
-   "status": "done",
-   "note": "选修线一收官+作品升维：LLM生成SQL→duckdb执行→verify用pandas独立复算校验。数据智能体岗最热技能点；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 交互推送并过概念：小测答对(C口径先行)；用户深度质疑'固定口径脚本够用/新口径验证还得人写，LLM意义不大'——确认其对一半（固定口径场景LLM无意义），补齐LLM生态位=吃掉'老指标新参数组合+一次性临时问题'中间地带，verify层意义=把人工核验固化成自动卡口；用户自己得出'Text-to-SQL本质=AI帮写+验证层使之可托付，不是替代'。此问答本身是面试级素材。实操未跑"
-  },
-  {
-   "num": 49,
-   "topic": "sql-modeling-basics",
-   "title": "数据建模与查询性能入门",
-   "status": "done",
-   "note": "选修线一延伸：星型模型/维度事实表思想/为什么宽表好查/索引直觉。理解数仓怎么组织数据；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-22晚cron推送（45兜底done后选修线一顺延，第1个pending） | 10-24 cron 提醒（未确认，未推新课） | 2026-10-25 规划：统计线第3顺位（数据建模与查询性能，非紧急，有空补） | 10-27 cron 第2次提醒（未确认，未推新课） | 10-28 cron 第3次未确认，按38课先例兜底标记done（概念课），同晚顺延推送53课"
-  },
-  {
-   "num": 50,
-   "topic": "stats-thinking",
-   "title": "统计思维：分布/波动/异常",
-   "status": "pushed",
-   "note": "选修线二开篇：均值vs中位数(呼应右偏GMV)、方差波动、异常检测、为什么小样本会骗人。用贯穿数据集；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-26晚cron推送（49未确认，选修线二按序号顺延到50） | 2026-10-25 规划：统计线第2顺位（分布/波动/异常，经营分析日常直接用） | 10-27 cron 第1次提醒（未确认，未推新课）"
-  },
-  {
-   "num": 51,
-   "topic": "hypothesis-testing",
-   "title": "假设检验与置信区间（电商场景）",
-   "status": "pushed",
-   "note": "选修线二：p值/显著性/置信区间的直觉理解，电商场景：新页面转化率真的提升了吗；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-25晚cron推送 | 2026-10-25 用户确认课程规划：统计线优先于Agent实操线（对齐求职锚点=经营分析，面试第二硬技能）。待学：p值/显著性/置信区间直觉+电商AB场景实操 | 10-27 cron 第1次提醒（未确认，未推新课）"
-  },
-  {
-   "num": 52,
-   "topic": "ab-testing",
-   "title": "A/B测试全流程：设计/样本量/避坑",
-   "status": "done",
-   "note": "选修线二：实验设计/样本量计算/显著性判断/常见坑(偷看结果/辛普森/多重比较)。面试第二硬技能；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-09晚cron推送（第5站） | 10-10 cron 第1次提醒（未确认，未推新课） | 10-11 cron 第2次提醒（未确认，未推新课） | 10-12 cron 第3次检查未确认，按38课先例兜底标记done（概念课）。坐实线6站全部走完 | 概念done（10-12兜底）✓。实操欠着：实验设计/样本量计算只在课上过概念，未在电商数据上跑过一遍——补实操时与51连排消化效果最好"
-  },
-  {
-   "num": 53,
-   "topic": "causality-intro",
-   "title": "因果入门：相关≠因果与辛普森悖论",
-   "status": "pushed",
-   "note": "选修线二收官：混杂变量/幸存者偏差/辛普森悖论真实案例。数分的科学性防线；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-28晚cron推送（49兜底done后顺延，选修线二收官）"
-  },
-  {
-   "num": 54,
-   "topic": "context-engineering",
-   "title": "上下文工程：裁剪/压缩/记忆",
-   "status": "pending",
-   "note": "选修线三开篇：上下文窗口管理——历史裁剪/摘要压缩/长期记忆。Agent深水区，P7铺垫；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付；黑板/固化机制与记忆的关联(2026-10-23)：固化机制没有迭代闭环=会过期的黑板，固化越成功过期错误越隐蔽。长期记忆设计要预留异常出口(运行时捕获覆盖不了的情况自动落记录)，不能靠记忆迭代。"
-  },
-  {
-   "num": 55,
-   "topic": "cost-latency-control",
-   "title": "成本与延迟：分档调用/缓存/批处理",
-   "status": "pending",
-   "note": "选修线三：便宜模型+好架构(呼应38课)、结果缓存、批量调用、延迟优化。生产级Agent必修；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
-  },
-  {
-   "num": 56,
-   "topic": "multi-agent-intro",
-   "title": "多Agent协作入门",
-   "status": "pending",
-   "note": "选修线三：编排者-执行者(38课第4种结构)落地、子Agent分工、结果汇总。什么时候值得多Agent；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付；交叉核验视角(2026-10-23)：核验意义取决于错误相关性而非是否同一程序。同源核验(Agent出Agent验)靠三样续命：EXPECTED外部基准锚点、独立路径不调同表达式、不变式核验(结构约束)。异构核验(人出Agent验)错误相关性天然低：人=随机性错误(手误/口径记错)，机器=系统性错误(规格不全/逻辑过期)。共因风险：规格误解相关(N-version programming, Knight&Leveson 1986)，独立降低相关性不能归零→需人工抽检线。纯加总核验盲区：加总守恒但分项互抵，需趋势/量级维度覆盖。"
-  },
-  {
-   "num": 57,
-   "topic": "agent-security-perms",
-   "title": "Agent安全与权限控制",
-   "status": "pending",
-   "note": "选修线三收官：最小权限/危险操作确认/注入防御/审计日志。呼应35课，把安全做成体系；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
-  }
- ]
+  "lessons": [
+    {
+      "num": 1,
+      "topic": "what-is-ai-model",
+      "title": "什么是 AI 模型",
+      "status": "done"
+    },
+    {
+      "num": 2,
+      "topic": "what-is-api",
+      "title": "什么是 API",
+      "status": "done"
+    },
+    {
+      "num": 3,
+      "topic": "hello-world-deepseek-api",
+      "title": "Hello World — 调一次 DeepSeek API",
+      "status": "done"
+    },
+    {
+      "num": 4,
+      "topic": "what-is-prompt",
+      "title": "什么是 Prompt",
+      "status": "done"
+    },
+    {
+      "num": 5,
+      "topic": "read-file-summarize",
+      "title": "动手写一个能读文件并总结的脚本",
+      "status": "done"
+    },
+    {
+      "num": 6,
+      "topic": "what-is-token",
+      "title": "什么是 Token",
+      "status": "done"
+    },
+    {
+      "num": 7,
+      "topic": "system-prompt-role",
+      "title": "System Prompt 与角色设定",
+      "status": "done"
+    },
+    {
+      "num": 8,
+      "topic": "temperature-params",
+      "title": "Temperature 与参数控制",
+      "status": "done"
+    },
+    {
+      "num": 9,
+      "topic": "rag-intro",
+      "title": "RAG：让 AI 基于你的文档回答",
+      "status": "done"
+    },
+    {
+      "num": 10,
+      "topic": "function-calling",
+      "title": "Function Calling / Tool Use",
+      "status": "done"
+    },
+    {
+      "num": 11,
+      "topic": "daily-summary-script",
+      "title": "搭一个日报自动总结脚本",
+      "status": "done"
+    },
+    {
+      "num": 12,
+      "topic": "excel-extract-script",
+      "title": "搭一个 Excel 数据提取脚本",
+      "status": "done"
+    },
+    {
+      "num": 13,
+      "topic": "multi-source-merge",
+      "title": "搭一个多源信息合并工具",
+      "status": "done"
+    },
+    {
+      "num": 14,
+      "topic": "template-filler",
+      "title": "搭一个模板自动填表脚本",
+      "status": "done"
+    },
+    {
+      "num": 15,
+      "topic": "auto-runner",
+      "title": "搭一个定时任务脚本",
+      "status": "done"
+    },
+    {
+      "num": 16,
+      "topic": "toolkit-integration",
+      "title": "整合：你的小工具箱",
+      "status": "done"
+    },
+    {
+      "num": 17,
+      "topic": "read-clean-data-with-ai",
+      "title": "用 AI 写代码：读取和清洗业务数据",
+      "status": "done",
+      "note": "17+18 合并推送，pandas 基础已过关"
+    },
+    {
+      "num": 18,
+      "topic": "read-clean-data-with-ai",
+      "title": "（并入17）清洗脏数据",
+      "status": "done",
+      "note": "与17合并，内容在同一课"
+    },
+    {
+      "num": 19,
+      "topic": "metrics-and-conclusions",
+      "title": "算指标+下结论：让 AI 帮你分析数据",
+      "status": "done",
+      "note": "P3 真正难点，prompt 设计+AI 推理。08-02 推送，5 次提醒后用户沉默，08-13 兜底标记 done"
+    },
+    {
+      "num": 20,
+      "topic": "visualize-data",
+      "title": "画图：用 matplotlib 可视化数据",
+      "status": "done",
+      "note": "matplotlib 用户没练过，补上。08-13 推送，08-14/15 两次提醒无响应，08-17 兜底标记 done"
+    },
+    {
+      "num": 21,
+      "topic": "p3-integration",
+      "title": "整合：搭一个完整的数据分析流水线",
+      "status": "done",
+      "note": "P3收尾组装课：算->判->画->出报告，一条龙脚本。08-17 推送，08-17 用户确认学完"
+    },
+    {
+      "num": 22,
+      "topic": "agent-architecture",
+      "title": "Agent 入门：从脚本到智能体",
+      "status": "done",
+      "note": "P4开篇：脚本vs智能体，ReAct循环，08-18推送，08-18用户确认学完"
+    },
+    {
+      "num": 23,
+      "topic": "tool-ecosystem",
+      "title": "工具生态：Function Calling 进阶与 MCP",
+      "status": "done",
+      "note": "从单次调用到工具注册，MCP协议入门。08-18推送，08-18用户确认学完。用户纠正：MCP非自己开发只是调用方"
+    },
+    {
+      "num": 24,
+      "topic": "design-ai-workflow",
+      "title": "设计 AI 工作流：从需求到方案",
+      "status": "done",
+      "note": "拆解真实工作问题，选路线，画架构图。08-18推送，08-18用户确认学完"
+    },
+    {
+      "num": 25,
+      "topic": "robustness-and-errors",
+      "title": "让工具可靠：错误处理与鲁棒性",
+      "status": "done",
+      "note": "try/except、重试、降级、日志——从demo到能用的工具。08-20现场推送，用户答对小测B正解确认学完"
+    },
+    {
+      "num": 26,
+      "topic": "capstone-project",
+      "title": "毕业项目：搭一个你自己的 AI 工具",
+      "status": "done",
+      "note": "P4收尾：选一个真实工作问题，从设计到实现到验收。08-20现场推送，用户答对小测B正解确认学完。【用户决定跳过该毕业项目，不落地做作品，直奔P5实战篇】"
+    },
+    {
+      "num": 27,
+      "topic": "fc-hands-on",
+      "title": "Function Calling 实操：从零写一个让大模型调用工具的脚本",
+      "status": "backlog",
+      "note": "P5实战篇开篇：亲手写代码，一个工具一次调用，最小可用Agent | 2026-10-25 规划：Function Calling实操降为backlog——求职锚点对齐度低于统计线，ReAct主链路实操债（43遗留）也在27/28块，用户有空再还"
+    },
+    {
+      "num": 28,
+      "topic": "multi-tool-agent",
+      "title": "多工具 Agent：ReAct 循环的代码实现",
+      "status": "backlog",
+      "note": "注册4个工具，TOOL_REGISTRY字典，for循环+max_steps兜底，AI自主调度。08-24推送 | 2026-10-25 规划：ReAct多工具实操降为backlog，同27"
+    },
+    {
+      "num": 29,
+      "topic": "agent-with-http-api",
+      "title": "接入真实 HTTP API 作为工具",
+      "status": "done",
+      "note": "29课：wttr.in免费天气API，演示timeout/raise_for_status/字段清洗三个必加项，ReAct骨架只改3行。08-26推送，用户答对小测B正解确认学完"
+    },
+    {
+      "num": 30,
+      "topic": "tool-design-and-structured-output",
+      "title": "工具设计与结构化输出",
+      "status": "done",
+      "note": "P5新增（用户补充）：参数校验、JSON Schema、工具返回统一格式、何时该调用工具。从能跑到稳定可控的关键。08-27推送，08-28/29两次提醒无响应，08-31按19/20课先例兜底标记done"
+    },
+    {
+      "num": 31,
+      "topic": "pandas-foundation",
+      "title": "pandas 基础夯实 + 数据分析实战素材",
+      "status": "done",
+      "note": "P5新增连贯课：打牢pandas底子（groupby/merge/透视/清洗）。用真实业务数据（销售/用户增长/电商订单）贯穿，CSV/Excel读取、缺失值/异常值、日期字段、指标口径。核心：Pandas会写≠能回答业务问题。08-31推送，09-01用户答对小测B确认学完"
+    },
+    {
+      "num": 32,
+      "topic": "pandasai-intro",
+      "title": "pandasai：自然语言分析（体验课）",
+      "status": "done",
+      "note": "P5新增连贯课：自然语言一键分析的体验课。注意：不替代pandas——核心仍是能读懂数据、自己写pandas、核验AI生成的结果 09-02推送。09-02现场教学+互动探讨，用户答对小测B确认学完；用户结论：pandasai非数分AI合适形态，已卸载，其价值定位=34课自建Agent的反面教材/过渡样本"
+    },
+    {
+      "num": 33,
+      "topic": "interactive-charting",
+      "title": "pyecharts：交互式图表升级",
+      "status": "done",
+      "note": "P5新增连贯课：从matplotlib升级到交互式图表（pyecharts），接上给领导看、有档次的需求。09-02晚提前生成并交互推送（用户当天想继续学）。09-03 cron 第1次提醒（未确认，未推新课）。09-02晚交互推送+实跑验证，用户答对小测B当场确认done"
+    },
+    {
+      "num": 34,
+      "topic": "agent-data-analysis",
+      "title": "Agent + 数据分析（多工具协作）",
+      "status": "done",
+      "note": "多工具协作：数据读取、分析、图表与结论。用夯实pandas+pandasai，数分+Agent交叉核心课，承接31-33 09-04推送，09-06/09-07两次提醒未确认，09-08按19/20/30课先例兜底标记done。09-02晚交互实跑（Agent带verify核验卡口跑通，ReAct三步正确，修了Series序列化bug），用户提供key临时实跑"
+    },
+    {
+      "num": 35,
+      "topic": "agent-evaluation-and-security",
+      "title": "Agent 评估与安全",
+      "status": "done",
+      "note": "拆分为两课的第一门。评估：为Agent准备固定测试问题集，验证工具选择/答案正确性/失败场景。安全：API key环境变量、输入边界、危险操作确认、成本/调用次数记录。09-08推送（评估台实跑2/4，agent35_eval_demo.py已交付）。09-09第1次提醒未确认，09-10第2次提醒未确认。09-11按19/20/30课先例兜底标记done（用户未确认），同晚顺延推送36课。09-15交互补课（接续34课eval沙箱红线，用户答对小测B确认真学）。09-17 用户确认已读过推送内容、概念过关（自比软件测试/回归测试，判分器+固定考卷理解正确），代码实操未跑，用户选择过概念接36"
+    },
+    {
+      "num": 36,
+      "topic": "deploy-and-launch",
+      "title": "部署与上线",
+      "status": "done",
+      "note": "拆分第二门：把Agent工程化产物从本地demo推到可运行环境。部署方式、环境变量管理、可给别人试用的发布路径。09-11推送（三级阶梯：0元可复现仓库/免费托管平台/国内云；交付模板lessons/code/deploy_kit/已实跑验证，配reference/deploy-checklist）。09-12第1次提醒未确认。09-13第2次提醒未确认。09-14按19/20/30/34/35课先例兜底标记done（用户未确认），同晚顺延推送37课。09-17 用户确认已读过推送内容、概念过关（阶梯0价值最高/六条清单/假装自己是别人），模板实操未做，用户选择过概念接37"
+    },
+    {
+      "num": 37,
+      "topic": "capstone-agent-project",
+      "title": "毕业项目：完整 AI Agent（可展示+可部署）",
+      "status": "done",
+      "note": "P5收尾，简历级产出。成果要可展示：简单网页界面或命令行应用，附README/架构图/示例数据/运行步骤/效果截图或图表。如能部署成别人可试用的小应用，简历价值明显提升。09-14推送（交付 lessons/code/capstone_kit 毕业项目脚手架：main.py + agent/tools.py(5工具含verify) + agent/core.py(ReAct+留痕) + tests/eval.py(固定测试问题集) + 60行示例电商订单。实跑验证：临时目录启动 --selftest 7/7 PASS、无key优雅降级、换目录可跑。38课HTML已提前生成）。09-19第4次提醒无响应兜底标记done，同晚顺延推送38课 09-29用户回归：明确毕业项目未做，37回退为pending待重学。 09-30 cron 重推（重学轮）。10-04 用户确认毕业设计差不多完成、任务都做过，标记done，下次推送进38课。"
+    },
+    {
+      "num": 38,
+      "topic": "agent-workflow-design",
+      "title": "Agent 工作流设计",
+      "status": "done",
+      "note": "P6开篇（承接P5巩固）：拆任务、选工具、规划步骤、控制上下文。从简单ReAct升级为可控多步任务流。09-14晚提前生成HTML（0038-agent-workflow-design.html，依据Anthropic Building Effective Agents）。09-19推送。09-29用户回归：38也是兜底虚标，回退pending。10-04 用户确认毕业设计完成，课程真推进，交互推送38课（正式轮），pushed待确认。10-05 cron 第1次提醒（未确认，未推39课）。10-06 cron 第2次提醒（未确认，未推39课）。 10-07 cron：第3次检查仍未确认（10-04推送+10-05/10-06两次提醒），按先例兜底标记done，同晚顺延推送39课。"
+    },
+    {
+      "num": 39,
+      "topic": "ecommerce-data-toolkit",
+      "title": "电商数据工具箱",
+      "status": "done",
+      "note": "P6电商锚点开篇：将pandas/SQL/图表/文件读取封装成规范工具。重点工具描述/参数设计/返回结果与错误反馈。数据用公开电商数据集(Kaggle)贯穿；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付09-20推送。09-24 cron 第1次提醒（未确认，未推40课）。09-25 cron 第2次提醒（09-22/23/24已3次提醒未确认），按19/20/30/34/37课先例兜底标记done，同晚顺延推送40课 09-29用户回归：39兜底虚标，回退pending。 10-07 cron 重推（正式轮，38课兜底done后顺延）。 | 2026-10-07 用户确认学完：小测答错已纠偏(exclude_returns语义)，动手任务clean_monthly_trend完成并经独立复算验证一致。过程中踩坑：①未看真实数据就写校验(TotalPrice列脑补) ②.dt用于字符串列报错 ③groupby对象与列相乘报(13,2)形状错——均已现场讲解纠正。"
+    },
+    {
+      "num": 40,
+      "topic": "ecommerce-data-analysis",
+      "title": "电商数据分析实战",
+      "status": "done",
+      "note": "用户问题→Agent选工具→分析数据→图表→结论。真实电商数据(Kaggle)贯穿，指标口径/漏斗/转化/复购/RFM。pandas和pyecharts服务于Agent。核心：数据洞察而非只会写SQL；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付。09-25推送。09-29用户回归：40退回pending。10-08【坐实计划启动】用户求职背景明确（2026-10-07被外包方喷节假日加班未报备→跳槽想法；简历为美化的目标画像，RFM/聚类/平台项目均未实操，SQL仅力扣中等，A/B测试不懂），定跳槽坐实线：课程顺序调为40→46→47→48→43→52，目标12月试水投递、1-4月主攻窗口。40课今日交互推送（坐实线第一课，直接对应简历RFM项目坐实）。 | 2026-10-08 用户上班间隙交互过概念：小测答B（正确D，口径核验缺失，39课同类坑复发）；概念过关，实操未跑（用户自定预习实操+回家动手）。下次推送进46课。 | 2026-10-09 实操结课：my_repeat.py算复购率65.57%(4339/2845)，踩坑订单数≠客户数后自纠；双路径交叉验证(groupby+nunique vs drop_duplicates)严丝合缝，验收通过。"
+    },
+    {
+      "num": 41,
+      "topic": "real-world-data-agent",
+      "title": "真实世界数据 Agent",
+      "status": "done",
+      "note": "Agent调HTTP API/数据库或本地文件；处理数据格式不稳定、接口失败等真实世界问题；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12晚cron推送（52兜底done后坐实线完成，回归curriculum序，第一个pending） | 10-13 cron 第1次提醒（未确认，未推新课） | 10-14 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-15 cron 第3次未确认，按38课先例兜底标记done（概念课，用户未确认），同晚顺延推送42课"
+    },
+    {
+      "num": 42,
+      "topic": "result-verification-self-correction",
+      "title": "结果验证与自我修正",
+      "status": "done",
+      "note": "Agent检查SQL/Python结果、发现空结果或异常值后重试。重点是可落地地完成任务，非追求复杂推理；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-15晚cron推送（41兜底done后顺延，回归curriculum序） | 10-16 cron 第1次提醒（未确认，未推新课） | 10-17 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-18 cron 第3次未确认，按38课先例兜底标记done（概念课），同晚顺延推送44课"
+    },
+    {
+      "num": 43,
+      "topic": "data-insight-agent-mvp",
+      "title": "数据洞察 Agent 原型（求职作品主体）",
+      "status": "done",
+      "note": "P6求职作品核心：上传CSV/Excel或连接数据源→自然语言提问→Agent自主分析→图表与报告→说明数据依据。用电商数据完成完整链路；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-12交互完成：3题评估集(eval_user.py)全PASS(复购62.33%/M1留存19.9%总÷总/2011-11环比16.2%)，小测B；口径追问出真问题：聚合用总÷总不用比率平均、数据两端对称污染(起点假新客/终点假0%)需双向裁剪、verify是运行时Agent卡口非测试裁判(legacy版存档tests/eval_user_legacy_20261012.py)；ReAct主链路未跑(需API key)，留待44课前补 | 10-20主链路8步ReAct实证跑通(含verify三连+bar_chart自愈重试)，治本to_jsonable源头洗白落地+eval回归PASS，只剩runs/留痕验证一跑即完整收口"
+    },
+    {
+      "num": 44,
+      "topic": "user-facing-agent-app",
+      "title": "面向用户的 Agent 应用",
+      "status": "done",
+      "note": "Streamlit/简单Web界面、文件上传、会话记录、报告下载。把命令行脚本变成可试用小产品；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-18晚cron推送（42兜底done后顺延，43已done跳过） | 10-19 cron 第1次提醒（未确认，未推新课） | 10-20 cron 第2次提醒（未确认，未推新课；下一轮第3次未确认则按38课先例兜底done） | 10-21 cron 第3次未确认，按38课先例兜底标记done（界面课，用户未确认），同晚顺延推送45课"
+    },
+    {
+      "num": 45,
+      "topic": "agent-engineering-advanced",
+      "title": "Agent 工程化进阶 + 部署",
+      "status": "skipped",
+      "note": "配置管理、权限控制、日志、评估集、成本、监控与部署。让数据洞察Agent成为别人可试用、可部署的求职作品。电商经营驾驶舱为P7进阶货，不在P6；课件已预生成(2026-09-20,39-45全7课)，配套代码ecommerce_toolkit/insight_agent_mvp已交付 | 10-21晚cron推送（44兜底done后顺延，P6收官课） | 10-24 cron 提醒（未确认，未推新课） | 2026-10-25 用户明确「不是我的目标」——工程化部署线整体降级的延续，标记skipped不再推送。课程主线指向43作品主体（与求职锚点对齐）。"
+    },
+    {
+      "num": 46,
+      "topic": "sql-hands-on-duckdb",
+      "title": "SQL实战：用duckdb查真实电商数据",
+      "status": "done",
+      "note": "选修线一开篇：duckdb让pandas直接跑SQL，54万行贯穿数据集实战SELECT/WHERE/GROUP BY/JOIN/窗口函数入门。补齐课程体系最大缺口；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 交互推送并过概念（WHERE/HAVING辨析答对），实操未跑"
+    },
+    {
+      "num": 47,
+      "topic": "sql-advanced-patterns",
+      "title": "SQL进阶模式：留存/漏斗/TopN/同环比",
+      "status": "done",
+      "note": "选修线一：窗口函数实战——留存(自join)、漏斗(路径)、TopN per group(ROW_NUMBER)、同环比(LAG)，全部电商业务场景；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 交互推送并过概念：用户窗口函数忘干净，现场重建心智模型（聚合必折叠→OVER免折叠开关→括号=窗口定义→裸列免折叠下才有意义），PARTITION BY vs GROUP BY 辨析走通；小测PARTITION/ORDER题经引导自答。实操未跑"
+    },
+    {
+      "num": 48,
+      "topic": "text-to-sql-agent",
+      "title": "Text-to-SQL Agent：让LLM写SQL你来验",
+      "status": "done",
+      "note": "选修线一收官+作品升维：LLM生成SQL→duckdb执行→verify用pandas独立复算校验。数据智能体岗最热技能点；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-08 交互推送并过概念：小测答对(C口径先行)；用户深度质疑'固定口径脚本够用/新口径验证还得人写，LLM意义不大'——确认其对一半（固定口径场景LLM无意义），补齐LLM生态位=吃掉'老指标新参数组合+一次性临时问题'中间地带，verify层意义=把人工核验固化成自动卡口；用户自己得出'Text-to-SQL本质=AI帮写+验证层使之可托付，不是替代'。此问答本身是面试级素材。实操未跑"
+    },
+    {
+      "num": 49,
+      "topic": "sql-modeling-basics",
+      "title": "数据建模与查询性能入门",
+      "status": "done",
+      "note": "选修线一延伸：星型模型/维度事实表思想/为什么宽表好查/索引直觉。理解数仓怎么组织数据；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-22晚cron推送（45兜底done后选修线一顺延，第1个pending） | 10-24 cron 提醒（未确认，未推新课） | 2026-10-25 规划：统计线第3顺位（数据建模与查询性能，非紧急，有空补） | 10-27 cron 第2次提醒（未确认，未推新课） | 10-28 cron 第3次未确认，按38课先例兜底标记done（概念课），同晚顺延推送53课"
+    },
+    {
+      "num": 50,
+      "topic": "stats-thinking",
+      "title": "统计思维：分布/波动/异常",
+      "status": "pushed",
+      "note": "选修线二开篇：均值vs中位数(呼应右偏GMV)、方差波动、异常检测、为什么小样本会骗人。用贯穿数据集；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-26晚cron推送（49未确认，选修线二按序号顺延到50） | 2026-10-25 规划：统计线第2顺位（分布/波动/异常，经营分析日常直接用） | 10-27 cron 第1次提醒（未确认，未推新课） | 10-29 cron 第2次提醒（未确认，未推新课）"
+    },
+    {
+      "num": 51,
+      "topic": "hypothesis-testing",
+      "title": "假设检验与置信区间（电商场景）",
+      "status": "done",
+      "note": "选修线二：p值/显著性/置信区间的直觉理解，电商场景：新页面转化率真的提升了吗；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-25晚cron推送 | 2026-10-25 用户确认课程规划：统计线优先于Agent实操线（对齐求职锚点=经营分析，面试第二硬技能）。待学：p值/显著性/置信区间直觉+电商AB场景实操 | 10-27 cron 第1次提醒（未确认，未推新课）"
+    },
+    {
+      "num": 52,
+      "topic": "ab-testing",
+      "title": "A/B测试全流程：设计/样本量/避坑",
+      "status": "done",
+      "note": "选修线二：实验设计/样本量计算/显著性判断/常见坑(偷看结果/辛普森/多重比较)。面试第二硬技能；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-09晚cron推送（第5站） | 10-10 cron 第1次提醒（未确认，未推新课） | 10-11 cron 第2次提醒（未确认，未推新课） | 10-12 cron 第3次检查未确认，按38课先例兜底标记done（概念课）。坐实线6站全部走完 | 概念done（10-12兜底）✓。实操欠着：实验设计/样本量计算只在课上过概念，未在电商数据上跑过一遍——补实操时与51连排消化效果最好"
+    },
+    {
+      "num": 53,
+      "topic": "causality-intro",
+      "title": "因果入门：相关≠因果与辛普森悖论",
+      "status": "pushed",
+      "note": "选修线二收官：混杂变量/幸存者偏差/辛普森悖论真实案例。数分的科学性防线；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付 | 10-28晚cron推送（49兜底done后顺延，选修线二收官） | 10-29 cron 第1次提醒（未确认，未推新课）"
+    },
+    {
+      "num": 54,
+      "topic": "context-engineering",
+      "title": "上下文工程：裁剪/压缩/记忆",
+      "status": "pending",
+      "note": "选修线三开篇：上下文窗口管理——历史裁剪/摘要压缩/长期记忆。Agent深水区，P7铺垫；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付；黑板/固化机制与记忆的关联(2026-10-23)：固化机制没有迭代闭环=会过期的黑板，固化越成功过期错误越隐蔽。长期记忆设计要预留异常出口(运行时捕获覆盖不了的情况自动落记录)，不能靠记忆迭代。"
+    },
+    {
+      "num": 55,
+      "topic": "cost-latency-control",
+      "title": "成本与延迟：分档调用/缓存/批处理",
+      "status": "pending",
+      "note": "选修线三：便宜模型+好架构(呼应38课)、结果缓存、批量调用、延迟优化。生产级Agent必修；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
+    },
+    {
+      "num": 56,
+      "topic": "multi-agent-intro",
+      "title": "多Agent协作入门",
+      "status": "pending",
+      "note": "选修线三：编排者-执行者(38课第4种结构)落地、子Agent分工、结果汇总。什么时候值得多Agent；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付；交叉核验视角(2026-10-23)：核验意义取决于错误相关性而非是否同一程序。同源核验(Agent出Agent验)靠三样续命：EXPECTED外部基准锚点、独立路径不调同表达式、不变式核验(结构约束)。异构核验(人出Agent验)错误相关性天然低：人=随机性错误(手误/口径记错)，机器=系统性错误(规格不全/逻辑过期)。共因风险：规格误解相关(N-version programming, Knight&Leveson 1986)，独立降低相关性不能归零→需人工抽检线。纯加总核验盲区：加总守恒但分项互抵，需趋势/量级维度覆盖。"
+    },
+    {
+      "num": 57,
+      "topic": "agent-security-perms",
+      "title": "Agent安全与权限控制",
+      "status": "pending",
+      "note": "选修线三收官：最小权限/危险操作确认/注入防御/审计日志。呼应35课，把安全做成体系；课件已预生成(2026-09-20)，配套工具data_doctor/metric_guard已交付"
+    }
+  ]
 }
