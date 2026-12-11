@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0060 · sklearn 全景观：一切都是估计器</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2563eb;
+    --bg: #fafafa;
+    --card-bg: #fff;
+    --border: #e5e5e5;
+    --highlight: #fef3c7;
+    --code-bg: #f4f4f5;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 800; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem; font-weight: 700;
+    margin-top: 2.2rem; margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+  p, li { margin-bottom: 0.8rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85em; background: var(--code-bg);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  pre {
+    background: #1e1e2e; color: #cdd6f4;
+    padding: 1rem 1.2rem; border-radius: 8px;
+    overflow-x: auto; font-size: 0.85rem;
+    line-height: 1.6; margin: 1rem 0 1.5rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .callout {
+    background: var(--highlight); border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1rem; margin: 1.2rem 0;
+    border-radius: 0 6px 6px 0; font-size: 0.95rem;
+  }
+  .callout strong { color: #92400e; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--green); }
+  .callout.green strong { color: #166534; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout.red strong { color: #991b1b; }
+  blockquote {
+    border-left: 3px solid var(--accent); padding-left: 1rem;
+    color: var(--muted); margin: 1rem 0; font-style: italic;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .nav-links { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .nav-links a { margin-right: 1rem; }
+  .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+  .flow { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; background: var(--card-bg); }
+  .flow h3 { margin-top: 0; }
+  .arrow { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 0.82rem; color: var(--muted); display: block; margin: 0.5rem 0 0.7rem; }
+  .steps { counter-reset: step; }
+  .steps li { counter-increment: step; list-style: none; padding-left: 2.2rem; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    background: var(--accent); color: white;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .good { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+  .src { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>🧠 sklearn 全景观：一切都是估计器</h1>
+<p class="meta">第 0060 课 · 选修线四 <span class="tag">机器学习 · 统一世界观</span> · 预计 20 分钟</p>
+
+<div class="callout green">
+  <strong>🎯 本课目标：</strong>掌握 sklearn 的统一设计——<strong>一切模型和预处理都是估计器，都会 <code>fit</code></strong>；分清三个动词；用 54 万行数据跑通全流程，诚实解读那个「好看却没用」的准确率。
+</div>
+
+<h2>一、估计器：sklearn 世界里的唯一物种</h2>
+<blockquote>
+  <strong>📖 官方定义 · 估计器（estimator）</strong>：scikit-learn 术语，指任何实现了 <code>fit(X, y=None)</code> 方法的对象——能<strong>从数据中学习参数</strong>的模型或处理步骤；回归器、分类器、聚类器、转换器都是子类。
+</blockquote>
+<p>所以逻辑回归要 <code>fit</code>，标准化要 <code>fit</code>，KMeans 也要 <code>fit</code>——刻意设计。<code>fit</code> 机制上就是「扫一遍数据，把要记住的量存成属性」；命名铁律：<strong>下划线结尾的属性 = fit 学出的参数</strong>，没 fit 过就访问直接报错。在 sklearn 眼里，训练模型和学一个标准化均值是同一件事。</p>
+
+<h2>二、三个动词：fit / predict / transform 各管什么</h2>
+<blockquote>
+  <strong>📖 官方定义 · fit / predict / transform 接口约定</strong>：<code>fit(X[, y])</code> 学习参数并返回 self；<code>predict(X)</code> 输出<strong>预测标签/数值</strong>；<code>transform(X)</code> 输出<strong>新特征表示</strong>；<code>fit_transform(X)</code> 是二合一快捷方式。
+</blockquote>
+<table>
+<thead><tr><th>场景</th><th>调用序列</th></tr></thead>
+<tbody>
+<tr><td><strong>监督学习</strong></td><td><code>fit(X_train, y_train)</code> → <code>predict(X_test)</code>（如逻辑回归）</td></tr>
+<tr><td><strong>无监督</strong></td><td><code>fit(X)</code> → <code>transform(X)</code> 或一步 <code>fit_predict(X)</code>（如KMeans）</td></tr>
+<tr><td><strong>预处理</strong></td><td><code>fit(X_train)</code> → <code>transform(X_train / X_test)</code>（如StandardScaler）</td></tr>
+</tbody>
+</table>
+<div class="callout">
+  <strong>📌 判断规则</strong>：问自己「输出是什么」——是<strong>答案</strong>（预测的类别/数值）用 <code>predict</code>，是<strong>新特征矩阵</strong>用 <code>transform</code>；<code>fit</code> 永远只该看见「允许学习的那份数据」。
+</div>
+
+<h2>三、转换器与数据泄漏：测试集只准 transform</h2>
+<blockquote>
+  <strong>📖 官方定义 · 转换器（transformer）</strong>：实现了 <code>transform(X)</code> 的估计器，把特征映射成新表示——缩放、编码、降维都是；全部参数只从 <code>fit</code> 时看到的数据学来。
+</blockquote>
+<p>致命细节：<strong>scaler 该在哪份数据上 fit？</strong>直觉说「全量标准化更准」——错。全量（含测试集）上 fit，测试集的均值方差就混进参数，评估等于偷看未来——这正是 58 课泄漏的预处理形态。实测（脚本 lessons/code/lesson60_knn_leak.py：2 万行子采样随机种子 42，再 80/20 切分，KNN k=5，StandardScaler）：</p>
+<table>
+<thead><tr><th>做法</th><th>测试集准确率</th><th>非UK召回率</th></tr></thead>
+<tbody>
+<tr><td class="good">正确：只在训练集 fit</td><td>0.9048</td><td>0.1195</td></tr>
+<tr><td class="bad">泄漏：全量 fit 后再切分</td><td>0.9050</td><td>0.1195</td></tr>
+</tbody>
+</table>
+<p>说实话：本例泄漏几乎没抬分（准确率差 0.0002）——随机切分下两份数据的分布本就接近，两版召回率相同。但<strong>「分数没变差」不是泄漏无害的证据，流程干净与否看纪律</strong>；按时间/人群切分时泄漏会让分数虚高一大截。</p>
+<div class="callout red">
+  <strong>🚨 不泄漏铁律</strong>：切分在前，<code>fit</code> 只碰训练集；训练集 fit 好的 scaler，对测试集及未来数据<strong>只 transform，永不重新 fit</strong>。
+</div>
+
+<h2>四、Pipeline：把纪律焊进代码结构</h2>
+<blockquote>
+  <strong>📖 官方定义 · 管道（Pipeline）</strong>：<code>sklearn.pipeline.Pipeline(steps)</code>，把多个估计器按序串成整体：前段是转换器（依次 <code>fit</code>+<code>transform</code>），末段是最终模型，对外表现<strong>为一个估计器</strong>。
+</blockquote>
+<p>它把「训练集 fit、测试集 transform」焊死在结构里，<strong>想犯泄漏的错都犯不了</strong>——<code>fit</code> 只传训练集，scaler 只能从训练集学参数：</p>
+<pre><code>from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+pipe = Pipeline([
+    ("scaler", StandardScaler()),                  # 转换器
+    ("clf",    LogisticRegression(max_iter=1000)), # 末段模型
+])
+pipe.fit(X_train, y_train)       # 切分后整体 fit：scaler 只见过训练集
+acc = pipe.score(X_test, y_test) # 测试集只被 transform</code></pre>
+
+<h2>五、真实演示：fit→predict→score 全流程</h2>
+<p>最小任务：<strong>预测一个订单行是否来自英国</strong>，特征六个全现成：<code>Quantity、UnitPrice、line_value（数量×单价）、month、hour、dow</code>，数字全部真实跑出：</p>
+<table>
+<thead><tr><th>环节</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>清洗后 / 切分</td><td>541,909 → 530,104 行（剔取消单与非正值）；UK 占 <strong>91.51%</strong>；stratify=y → 训练 424,083 / 测试 106,021</td></tr>
+<tr><td>Pipeline 测试集准确率</td><td><strong>0.9148</strong>；无脑基线（全猜UK）<strong>0.9151</strong></td></tr>
+</tbody>
+</table>
+<p>91.48% 看着体面，<strong>比「闭着眼全猜英国」还低 0.03 个百分点</strong>——模型白干了。混淆矩阵：</p>
+<pre><code>预测非UK   预测UK
+实际非UK      4    8992      ← 非英国行 8996 个，只抓对 4 个
+实际UK       40   96985      ← 英国的召回率 99.96%</code></pre>
+<p>（召回率＝该类样本里被抓对的比例）非UK召回率只有 <strong>0.0004</strong>：模型放弃了少数类，因为全猜 UK 就有 91.5% 命中率——<strong>类别不平衡时准确率会骗人</strong>，评估要看混淆矩阵。</p>
+
+<h2>动手任务（20 分钟）</h2>
+<p>数据集：<code>D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv</code>，脚本：<code>lessons/code/lesson60_sklearn_demo.py</code>，解释器：<code>C:/Users/C1838/AppData/Local/Programs/Python/Python311/python.exe</code>。</p>
+<ol class="steps">
+  <li>跑通课文脚本，对上 0.9148 / 0.9151。</li>
+  <li>末段换成 <code>DecisionTreeClassifier(random_state=42)</code> 重跑：比逻辑回归高还是低？</li>
+  <li>故意犯错：全量 fit scaler 再切分，对比 0.9148——这能证明泄漏无害吗？</li>
+  <li>y 改成「<code>line_value</code> 是否大于中位数」重跑看混淆矩阵——平衡了还骗人吗？</li>
+</ol>
+
+<div class="callout green">
+  <strong>🎯 本课核心结论：</strong>一切皆估计器，<code>fit</code> 是共同动词；<strong>监督 fit+predict，无监督 fit+transform 或 fit_predict，预处理 fit 训练集、transform 一切</strong>。Pipeline 把「先切分、训练集才准 fit」焊进结构——评估先看混淆矩阵，别只看准确率。
+</div>
+
+<h2>本课学了什么</h2>
+<ul>
+  <li>✅ <strong>估计器</strong>：一切能 fit 的对象，模型和预处理统一成一个物种</li>
+  <li>✅ <strong>三动词</strong>：predict 出答案，transform 出新特征，fit 只碰训练数据</li>
+  <li>✅ <strong>泄漏形态</strong>：scaler 全量 fit = 测试集信息进参数；分数没变差≠无害</li>
+  <li>✅ <strong>Pipeline</strong>：串成单个估计器，结构上杜绝泄漏</li>
+  <li>✅ <strong>准确率会骗人</strong>：91.48% vs 基线 91.51%</li>
+</ul>
+
+<h2>🤔 小测</h2>
+<p>在测试集上做特征标准化，正确做法是？</p>
+<ol type="A">
+  <li>测试集单独重新 <code>fit</code> 一次 scaler</li>
+  <li>训练集测试集合并 <code>fit</code> 再分别 transform</li>
+  <li>用训练集已 <code>fit</code> 好的 scaler <code>transform</code> 测试集</li>
+  <li>测试集只用来评分，不需要任何预处理</li>
+</ol>
+<p>（答案见底部）</p>
+
+<div class="nav-links">
+  <a href="0059-numpy-vectorization.html">← 上一课：NumPy 向量化思维</a>
+  <a href="0061-linear-regression.html">下一课：线性回归 →</a>
+  <a href="../reference/glossary.html">📖 术语表</a>
+</div>
+<hr style="margin-top:2.5rem;border:none;border-top:1px dashed var(--border);">
+<p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);"><strong>小测答案：</strong>C。<strong>scaler 的参数属于训练集，测试集只是被「同一把尺子」测量</strong>——沿用训练时学到的均值方差。<br>
+A 错：参数适配了测试集分布，典型泄漏，且训练/测试口径不一致。<br>
+B 错：合并 fit 同样让测试集统计量混进参数。<br>
+D 错：输入不做同样 transform，等于换了量纲。<strong>fit 只属于训练集，transform 属于一切数据。</strong></p>
+
+</body>
+</html>

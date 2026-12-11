@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0059 · NumPy向量化思维</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2563eb;
+    --bg: #fafafa;
+    --card-bg: #fff;
+    --border: #e5e5e5;
+    --highlight: #fef3c7;
+    --code-bg: #f4f4f5;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 800; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem; font-weight: 700;
+    margin-top: 2.2rem; margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+  p, li { margin-bottom: 0.8rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85em; background: var(--code-bg);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  pre {
+    background: #1e1e2e; color: #cdd6f4;
+    padding: 1rem 1.2rem; border-radius: 8px;
+    overflow-x: auto; font-size: 0.85rem;
+    line-height: 1.6; margin: 1rem 0 1.5rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .callout {
+    background: var(--highlight); border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1rem; margin: 1.2rem 0;
+    border-radius: 0 6px 6px 0; font-size: 0.95rem;
+  }
+  .callout strong { color: #92400e; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--green); }
+  .callout.green strong { color: #166534; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout.red strong { color: #991b1b; }
+  .callout.blue { background: #eff6ff; border-left-color: var(--accent); }
+  .callout.blue strong { color: #1e40af; }
+  blockquote {
+    border-left: 3px solid var(--accent); padding-left: 1rem;
+    color: var(--muted); margin: 1rem 0; font-style: italic;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .nav-links { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .nav-links a { margin-right: 1rem; }
+  .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+  .flow { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; background: var(--card-bg); }
+  .flow h3 { margin-top: 0; }
+  .arrow { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 0.82rem; color: var(--muted); display: block; margin: 0.5rem 0 0.7rem; }
+  .steps { counter-reset: step; }
+  .steps li { counter-increment: step; list-style: none; padding-left: 2.2rem; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    background: var(--accent); color: white;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .good { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+  .src { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>⚡ NumPy 向量化思维</h1>
+<p class="meta">第 0059 课 · 选修线四 <span class="tag">机器学习 · 第 2 课</span> · 预计 20 分钟</p>
+
+<div class="callout green">
+  <strong>🎯 本课目标：</strong>不重学 NumPy——pandas 已过关，只补四个 ML 短板：<strong>ndarray 与 DataFrame 的关系、广播的形状对齐、布尔索引、for 为什么慢</strong>。sklearn 吃的是数组，这层不搞清后面每节课都卡。全部数字在 54 万行电商数据上实测。
+</div>
+
+<h2>一、ndarray：DataFrame 脱掉外壳之后</h2>
+<div class="callout blue">
+  <strong>📖 官方定义：ndarray（N-dimensional array，N 维数组）</strong><br>
+  NumPy 的核心数据对象：由<strong>同质类型</strong>（整块一个 dtype）元素组成的多维容器，数据在连续内存里，支持对全体元素的整体运算。
+</div>
+<p>sklearn 的 <code>fit()</code> 只认数组。脱壳看真实输出：Quantity、UnitPrice 两列 <code>.values</code> 后是 <code>(541909, 2)</code>、float64 的二维数组；单列是 <code>(541909,)</code>、int64 的一维数组。</p>
+<table>
+<thead><tr><th></th><th>DataFrame</th><th>ndarray</th></tr></thead>
+<tbody>
+<tr><td><strong>索引/列名</strong></td><td>有（<code>df.loc</code>）</td><td class="bad">只有位置 <code>arr[i, j]</code></td></tr>
+<tr><td><strong>类型</strong></td><td>每列一个 dtype</td><td>整块一个 dtype，连续内存</td></tr>
+<tr><td><strong>角色</strong></td><td>分析外壳：清洗、筛、命名</td><td class="good">计算内核：sklearn 吃这个</td></tr>
+</tbody>
+</table>
+
+<h2>二、广播：形状对齐与 2.35 TB 的坑</h2>
+<div class="callout blue">
+  <strong>📖 官方定义：广播（broadcasting）</strong><br>
+  NumPy 对形状不同的数组做逐元素运算时的<strong>形状对齐机制</strong>：从最后一个维度起逐维比较，每维<strong>要么相等、要么一方为 1（或缺省）</strong>，为 1/缺省的一边沿该维复制拉伸；任一维都不满足则报错。
+</div>
+<p>同形运算你最熟：<code>Revenue = df['Quantity'] * df['UnitPrice']</code>，两列都是 <code>(541909,)</code>；标量也对齐，<code>price * 0.95</code> 全场九五折。坑在「一维 × 列向量」（真实演示，取前 5 行）：</p>
+<pre><code>price5 = df['UnitPrice'].values[:5]        # shape (5,)
+col    = price5.reshape(-1, 1)             # shape (5, 1)
+print((price5 * col).shape)                # (5, 5)  ← 你想要 (5,)！</code></pre>
+<p>对齐过程：维度 2「1 vs 5」→ 1 拉伸成 5；维度 1「5 vs 缺省」→ 补成 5。合起来是<strong>外积矩阵</strong>。全量 541909 行时结果是 (541909, 541909)，即 541909² × 8 字节 ≈ <strong class="bad">2.35 TB</strong>——进程被内存杀掉，连报错都没有。</p>
+<div class="callout">
+  <strong>📌 判断规则</strong>：数组运算前后都 <code>print(arr.shape)</code>。看到 <code>reshape(-1, 1)</code> 先自问：我要一维还是二维？<strong>结果形状突然变 (n, n) = 被广播成了外积</strong>，立即停手。
+</div>
+
+<h2>三、布尔索引与 mask：一行筛出 225 条订单</h2>
+<div class="callout blue">
+  <strong>📖 官方定义：布尔索引（boolean indexing）</strong><br>
+  用与数组同形状的<strong>布尔数组</strong>（习惯称 mask，掩码）作下标，只保留 True 位置的元素。mask 本身是一次向量化比较的结果，没有循环。
+</div>
+<p>退货在这份数据里 = 发票号 C 开头或数量为负。任务：找出<strong>单价超 £100 的退货订单</strong>，用数量条件：</p>
+<pre><code>mask = (df['UnitPrice'] > 100) &amp; (df['Quantity'] &lt; 0)
+sub  = df[mask]
+print(mask.shape, mask.dtype, mask.sum())   # (541909,) bool 225</code></pre>
+<p>54 万行 → <strong>225 条</strong>，画像集中（真实统计）：Description 前两名 Manual（128）、AMAZON FEE（31），全是人工调账和平台费用冲销；发票号 <strong>100% 是 C 开头</strong>。一行 mask 筛出「可疑调账」画像。</p>
+<p>易错点：多条件用 <code>&amp;</code> <code>|</code> <code>~</code> 且<strong>每个条件加括号</strong>，写 <code>and</code> 对数组直接抛 <code>ValueError</code>。</p>
+
+<h2>四、向量化：把循环下沉到 C</h2>
+<div class="callout blue">
+  <strong>📖 官方定义：向量化（vectorization）</strong><br>
+  把逐元素的循环改写成<strong>对整个数组的整体运算表达式</strong>，由 NumPy 底层预编译的 C 代码一次算完所有元素——Python 层只写「做什么」，循环不出现在你的代码里。
+</div>
+<p>为什么 for 慢？解释器每处理一个元素都要类型检查、装箱、引用计数，541909 个元素付 541909 次；NumPy 的循环在编译好的 C 里，连续内存一遍扫完。同一任务「算每行 Revenue」的真实计时：</p>
+<table>
+<thead><tr><th>写法</th><th>代码</th><th>耗时（多次实测区间）</th></tr></thead>
+<tbody>
+<tr><td>for + 下标</td><td><code>out[i] = qty[i] * price[i]</code></td><td class="bad">0.22–0.27 s</td></tr>
+<tr><td>for + zip</td><td><code>for q, p in zip(qty, price)</code></td><td class="bad">0.15–0.24 s</td></tr>
+<tr><td>向量化</td><td><code>qty * price</code></td><td class="good">0.002–0.004 s</td></tr>
+</tbody>
+</table>
+<p>三种写法结果相等（<code>np.allclose</code> 验证），差距 <strong>60–120 倍</strong>，量级稳定。套上交叉验证跑几十轮，for 版本一个特征工程要几分钟，向量化毫秒级——<strong>向量化不是风格偏好，是 ML 管道的可用性门槛。</strong></p>
+<p>留 for 的场景：本步依赖上一步结果、API 没有数组版本、数据只有几千行。其余先问：<strong>有没有数组替身？</strong>分类用 <code>np.where</code>，累积用 <code>np.cumsum</code>。</p>
+
+<h2>动手任务（20 分钟）</h2>
+<p class="src">数据集：D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv</p>
+<ol class="steps">
+  <li>读入数据，<code>df[['Quantity','UnitPrice']].values</code> 确认 (541909, 2) / float64；Quantity 单列算全量平均购买数量（约 9.55，负数含冲销）。</li>
+  <li>复现广播坑：<code>df['UnitPrice'].values[:5]</code> 与 <code>.reshape(-1,1)</code> 相乘，确认 shape 变 (5, 5)；再算 <code>541909**2 * 8 / 1e12</code> 验证 2.35 TB。</li>
+  <li>布尔索引筛「UnitPrice &gt; 100 且 Quantity &lt; 0」，对上课文 225 条；追加 <code>Country == 'EIRE'</code> 确认剩 7 条。</li>
+  <li>计时对比：Revenue 计算写 for 和向量化两版，<code>time.perf_counter()</code> 各跑 3 次取最小，记录真实倍数；再换「逐行打标退货/销售」，试 <code>np.where</code>。</li>
+</ol>
+
+<div class="callout green">
+  <strong>🎯 本课核心结论：</strong>DataFrame 是外壳，ndarray 是内核，sklearn 只吃内核；数组运算先核对 shape，行向量×列向量会广播成外积（全量 2.35 TB）；筛选先写 mask；写 for 前先找数组运算——0.2 秒到 0.003 秒，就是管道能不能跑起来。
+</div>
+
+<h2>本课学了什么</h2>
+<ul>
+  <li>✅ <strong>ndarray 与 DataFrame</strong>：前者是外壳，<code>.values</code> 后才是 sklearn 吃的同质数组</li>
+  <li>✅ <strong>广播规则</strong>：从尾维逐维「相等或为 1」；一维×列向量静默变外积</li>
+  <li>✅ <strong>布尔索引</strong>：mask 用 <code>&amp;</code> <code>|</code> <code>~</code> 并加括号；一行筛出 225 条冲销单</li>
+  <li>✅ <strong>向量化</strong>：循环下沉到 C，实测快 60–120 倍；有数组版本就不写 for</li>
+</ul>
+
+<h2>🤔 小测</h2>
+<p>给 54 万行数据新增 Revenue 列，哪个做法对？</p>
+<ol type="A">
+  <li>for 循环逐行相乘再 append，Python 内置一定最快</li>
+  <li>先把两列都 <code>reshape(-1, 1)</code> 再相乘，广播更高级</li>
+  <li><code>df['Revenue'] = df['Quantity'] * df['UnitPrice']</code>，实测约 0.008 秒</li>
+  <li>转成 list 用列表推导式，绕开 pandas 才快</li>
+</ol>
+<p>（答案见底部）</p>
+<div class="nav-links">
+  <a href="0058-ml-workflow-overview.html">← 上一课：ML 工作流全景</a>
+  <a href="0060-sklearn-overview.html">下一课：sklearn 全景观 →</a>
+  <a href="../reference/glossary.html">📖 术语表</a>
+</div>
+<hr style="margin-top:2.5rem;border:none;border-top:1px dashed var(--border);">
+<p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);"><strong>小测答案：C。</strong>同形两列直接逐元素相乘就是标准向量化，实测给 541909 行赋一列 Revenue 约 0.008 秒。<br>
+A 错：for + append 实测 0.2 秒级，计时表里最慢之一。<br>
+B 错：两列各 reshape 成 (n, 1) 再相乘，广播拉成 (n, n) 外积，全量约 2.35 TB——本课二的坑本身。<br>
+D 错：list 和列表推导式仍是 Python 层逐元素循环，比向量化慢两个数量级。</p>
+
+</body>
+</html>

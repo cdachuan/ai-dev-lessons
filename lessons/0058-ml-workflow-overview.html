@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0058 · ML工作流全景：切分、泛化与数据泄漏</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2563eb;
+    --bg: #fafafa;
+    --card-bg: #fff;
+    --border: #e5e5e5;
+    --highlight: #fef3c7;
+    --code-bg: #f4f4f5;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 800; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem; font-weight: 700;
+    margin-top: 2.2rem; margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+  p, li { margin-bottom: 0.8rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85em; background: var(--code-bg);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  pre {
+    background: #1e1e2e; color: #cdd6f4;
+    padding: 1rem 1.2rem; border-radius: 8px;
+    overflow-x: auto; font-size: 0.85rem;
+    line-height: 1.6; margin: 1rem 0 1.5rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .callout {
+    background: var(--highlight); border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1rem; margin: 1.2rem 0;
+    border-radius: 0 6px 6px 0; font-size: 0.95rem;
+  }
+  .callout strong { color: #92400e; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--green); }
+  .callout.green strong { color: #166534; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout.red strong { color: #991b1b; }
+  blockquote {
+    border-left: 3px solid var(--accent); padding-left: 1rem;
+    color: var(--muted); margin: 1rem 0; font-style: italic;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .nav-links { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .nav-links a { margin-right: 1rem; }
+  .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+  .flow { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; background: var(--card-bg); }
+  .flow h3 { margin-top: 0; }
+  .arrow { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 0.82rem; color: var(--muted); display: block; margin: 0.5rem 0 0.7rem; }
+  .steps { counter-reset: step; }
+  .steps li { counter-increment: step; list-style: none; padding-left: 2.2rem; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    background: var(--accent); color: white;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .good { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+  .src { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>🧭 ML工作流全景：切分、泛化与数据泄漏</h1>
+<p class="meta">第 0058 课 · 选修线四 <span class="tag">机器学习 · 开篇</span> · 预计 25 分钟</p>
+
+<div class="callout green">
+  <strong>🎯 本课目标：</strong>搞懂 ML 工作流第一块地基——<strong>把数据切成考卷</strong>。54 万行实测：干净版 64.8%，泄漏版 100%。
+</div>
+
+<h2>一、为什么要切分：考没见过的题</h2>
+<div class="callout">
+  <strong>📖 定义 · 泛化（generalization）</strong>：模型对未见样本正确预测的能力，用独立于训练数据样本的表现度量。<br>
+  <span class="src">通俗版（翻译）：平时作业全对不算本事，没做过的题还对才叫学会了。</span>
+</div>
+<p>拿全量数据训练再拿全量考试，测的是「背诵能力」。第一步永远是<strong>切分</strong>，留没见过的数据当考卷：</p>
+<div class="callout">
+  <strong>📖 定义 · 训练集 / 验证集 / 测试集（train / validation / test）</strong>：训练集<strong>拟合模型参数</strong>；验证集<strong>比较模型与超参数并做选择</strong>；测试集在训练与选择完成后才使用，<strong>估计模型在未见数据上的真实表现</strong>。<br>
+  <span class="src">通俗版（翻译）：训练集=平时作业，验证集=模拟考（可考多次挑方法），测试集=高考（<strong>只考一次</strong>，考前绝不许看）。</span>
+</div>
+<h2>二、切分比例与时机</h2>
+<div class="callout">
+  <strong>📌 判断规则</strong>：<strong>切分必须在任何 <code>fit</code> 之前</strong>。fit 不只是训练模型——填充、标准化、编码、特征选择都算，<strong>统计量只能从训练集算</strong>。时间序列不许打乱，要<strong>按时间切</strong>：训练在过去、测试在未来。比例常用 <strong>70/15/15</strong> 或 80/20，本课切成 <strong>训练 3,036 / 验证 651 / 测试 651</strong>。</div>
+
+<h2>三、数据泄漏：答案漏进了复习资料</h2>
+<div class="callout">
+  <strong>📖 定义 · 数据泄漏（data leakage）</strong>：训练过程使用了<strong>预测时（部署时）无法获得的信息</strong>，使离线评估系统性高于真实表现。<br>
+  <span class="src">通俗版（翻译）：答案漏进了复习资料——作业分很高，一到考场就露馅。</span>
+</div>
+<div class="callout">
+  <strong>📖 定义 · 过拟合（overfitting）</strong>：模型把训练数据里的噪声与偶然细节也学进去，训练集表现好而未见数据表现差。<br>
+  <span class="src">通俗版（翻译）：作业题连答案带笔迹背下来，换个数字就不会。</span>
+</div>
+<p>机制差别：<strong>过拟合是模型学得太细，泄漏是数据带毒</strong>。三个经典泄漏源：① <strong>用未来信息</strong>——特征混进预测时拿不到的数据（如全年消费总额）；② <strong>全局统计量切分前算</strong>——均值/编码在全量上算，测试集信息渗进训练（如全库均值填缺失）；③ <strong>目标泄漏</strong>——特征是目标的另一种写法（「全年活跃月数」≈订单数）。</p>
+
+<h2>四、实测：泄漏版 vs 干净版</h2>
+<p>任务：用首单信息预测是否复购（全年订单 ≥ 2）。清洗后 530,104 行、4,338 客户，复购率 65.6%：</p>
+<pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+df = pd.read_csv("D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv", parse_dates=["InvoiceDate"])
+df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
+df = df[~df["InvoiceNo"].astype(str).str.startswith("C")]
+df = df[(df["Quantity"] &gt; 0) &amp; (df["UnitPrice"] &gt; 0)]
+df["amount"] = df["Quantity"] * df["UnitPrice"]
+df["inv"] = df["InvoiceNo"].astype(str)
+inv = df.groupby(["inv", "CustomerID"]).agg(
+    total=("amount", "sum"), n_items=("StockCode", "nunique"),
+    qty=("Quantity", "sum"), date=("InvoiceDate", "first"),
+    country=("Country", "first")).reset_index()
+inv["hour"], inv["month"], inv["dow"] = inv["date"].dt.hour, inv["date"].dt.month, inv["date"].dt.dayofweek
+first = inv.sort_values("date").groupby("CustomerID").first()
+y = (inv.groupby("CustomerID")["inv"].nunique() &gt;= 2).astype(int)
+X = first[["total","n_items","qty","hour","month","dow"]].copy()
+X["is_UK"] = (first["country"] == "United Kingdom").astype(int)
+Xtr, Xtmp, ytr, ytmp = train_test_split(X, y, test_size=0.30, random_state=42, stratify=y)
+Xva, Xte, yva, yte = train_test_split(Xtmp, ytmp, test_size=0.50, random_state=42, stratify=ytmp)
+m = LogisticRegression(max_iter=2000).fit(Xtr, ytr)
+p = m.predict_proba(Xte)[:, 1]
+print("acc=%.3f" % ((p &gt; 0.5) == yte).mean())  # → 0.648</code></pre>
+<p>（AUC＝随机取一正一负两个客户、模型把正的排在前面的概率：0.5＝瞎猜，1.0＝完美排序）
+只加一行泄漏特征（<code>X["year_total"] = df.groupby("CustomerID")["amount"].sum()</code>），其余不动：</p>
+<table>
+<thead><tr><th>版本</th><th>测试集准确率</th><th>AUC</th></tr></thead>
+<tbody>
+<tr><td>干净版（只有首单特征）</td><td class="good">64.8%</td><td>0.555</td></tr>
+<tr><td>泄漏版（+ 全年消费总额）</td><td class="bad">100.0%</td><td class="bad">1.000</td></tr>
+</tbody>
+</table>
+<p><strong>100% 的机制解剖</strong>：不复购客户「全年总额 = 首单金额」占 100%，复购客户「全年总额 &gt; 首单金额」也占 100%——这条比较<strong>直接就是答案</strong>，不是模型聪明，是答案印在题干里。换种子仍有 99.5%+：不是运气，是结构。</p>
+<p>补充实验：<strong>按时间切分</strong>（前 70% 时间 3,578 人训练 / 后 30% 760 人测试），干净版掉到 <strong>29.7%</strong>——恰等于测试期复购率，模型几乎全预测「复购」，首单越晚可复购剩余时间越少。<strong>均值填充泄漏</strong>（挖掉 20% 首单金额，全量均值 £425.32 切分前填 vs 训练集均值 £403.78 切分后填）两组都 <strong>65.6%</strong>——这类泄漏信息量小，纪律却不能放松。</p>
+
+<h2>五、为什么 90% 准确率可能是假的</h2>
+<div class="callout red">
+  <strong>🚨 报分前五连问</strong>：① 分数算在<strong>哪份考卷</strong>上？② 特征里有没有<strong>预测时拿不到的信息</strong>？③ 有没有统计量切分前用<strong>全量数据</strong>算？④ 测试与训练有没有<strong>同源重复</strong>？⑤ 对得上<strong>领域常识</strong>吗——复购预测 99%，先查泄漏再开香槟。干净版 64.8% 寒酸但诚实；泄漏版 100% 上线第一天就碎——它依赖上线后不存在的字段。</div>
+<h2>动手任务（20 分钟）</h2>
+<ol class="steps">
+<li>跑通基线，对上 <strong>acc≈0.648、AUC≈0.555</strong>。</li>
+<li>加 <code>X["year_total"] = df.groupby("CustomerID")["amount"].sum()</code> 重跑，对上 <strong>acc≈1.000</strong>；统计复购/不复购两组「全年总额 vs 首单金额」，解释 100% 从哪来。</li>
+<li>改成<strong>按时间切分</strong>（首单时间 70% 分位点为界），看干净版掉到 <strong>≈29.7%</strong> 并解释。</li>
+<li>挖缺失：随机把 20% 首单金额设为 NaN，分别全量均值切分前填、训练集均值切分后填，对比指标。</li>
+</ol>
+
+<div class="callout green">
+  <strong>🎯 本课核心结论：</strong>工作流第一定律：<strong>先切分，再 fit——fit 只许碰训练集</strong>。验证集选模型，测试集只考一次、只报成绩。分数突然漂亮时先查泄漏：不是模型厉害，是答案进了特征。
+</div>
+
+<h2>本课学了什么</h2>
+<ul>
+<li>✅ <strong>三集分工</strong>：训练拟合/验证选择/测试报告，选哪个哪个失真</li>
+<li>✅ <strong>切分铁律</strong>：任何 fit（填充/缩放/编码）前先切，统计量只从训练集算</li>
+<li>✅ <strong>三大泄漏源</strong>：未来信息、切分前全局统计量、目标泄漏（实测 64.8%→100%）</li>
+<li>✅ <strong>99% 的正确反应</strong>：先问分数从哪份考卷上来，再谈上线</li>
+</ul>
+
+<h2>🤔 小测</h2>
+<p>同事：「全库数据一起标准化、全库均值填缺失后再切分，准确率 99%！」第一反应？</p>
+<ol type="A">
+<li>恭喜他，安排上线</li>
+<li>换更复杂的模型，还能再涨</li>
+<li>99% 说明数据够大，可信</li>
+<li>指出切分前用全量数据算统计量属于泄漏，要求只在训练集上 fit 再看分数</li>
+</ol>
+
+<div class="nav-links">
+  <a href="0057-agent-security-perms.html">← 上一课：Agent 安全与权限</a>
+  <a href="0059-numpy-vectorization.html">下一课：NumPy 向量化思维 →</a>
+  <a href="../reference/glossary.html">📖 术语表</a>
+</div>
+<hr style="margin-top:2.5rem;border:none;border-top:1px dashed var(--border);">
+<p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);"><strong>小测答案：</strong>D。<strong>「先算统计量再切分」正是泄漏源②</strong>：全库均值/标准差混着测试集信息。改成只在训练集上 fit，分数大概率回落——回落多少即虚报多少。<br>
+A 错：被泄漏吹起的分数上线第一天就碎。<br>
+B 错：更复杂的模型只会把泄漏学得更透。<br>
+C 错：数据量大小与分数真假无关——4,338 客户就能造出 100%。<strong>分数突然漂亮时先查考卷。</strong></p>
+
+</body>
+</html>
