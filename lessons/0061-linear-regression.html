@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0061 · 线性回归：拟合一条线，然后逼问每个系数</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2563eb;
+    --bg: #fafafa;
+    --card-bg: #fff;
+    --border: #e5e5e5;
+    --highlight: #fef3c7;
+    --code-bg: #f4f4f5;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 800; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem; font-weight: 700;
+    margin-top: 2.2rem; margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+  p, li { margin-bottom: 0.8rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85em; background: var(--code-bg);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  pre {
+    background: #1e1e2e; color: #cdd6f4;
+    padding: 1rem 1.2rem; border-radius: 8px;
+    overflow-x: auto; font-size: 0.85rem;
+    line-height: 1.6; margin: 1rem 0 1.5rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .callout {
+    background: var(--highlight); border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1rem; margin: 1.2rem 0;
+    border-radius: 0 6px 6px 0; font-size: 0.95rem;
+  }
+  .callout strong { color: #92400e; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--green); }
+  .callout.green strong { color: #166534; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout.red strong { color: #991b1b; }
+  blockquote {
+    border-left: 3px solid var(--accent); padding-left: 1rem;
+    color: var(--muted); margin: 1rem 0; font-style: italic;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .nav-links { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .nav-links a { margin-right: 1rem; }
+  .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+  .flow { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; background: var(--card-bg); }
+  .flow h3 { margin-top: 0; }
+  .arrow { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 0.82rem; color: var(--muted); display: block; margin: 0.5rem 0 0.7rem; }
+  .steps { counter-reset: step; }
+  .steps li { counter-increment: step; list-style: none; padding-left: 2.2rem; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    background: var(--accent); color: white;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .good { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+  .src { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>📈 线性回归：拟合一条线，然后逼问每个系数</h1>
+<p class="meta">第 0061 课 · 选修线四 <span class="tag">机器学习 · 回归</span> · 预计 25 分钟</p>
+
+<div class="callout green">
+  <strong>🎯 本课目标：</strong>拟合第一条回归线，读懂<strong>系数表</strong>与 <strong>R²</strong>；实测多重共线性怎么把系数掰弯——<code>n_lines</code> 单独放是 +9.10，和孪生特征同放变成 −11.31。
+</div>
+
+<h2>一、线性回归在拟合什么</h2>
+<div class="callout">
+  <strong>📖 定义 · 线性回归（linear regression）</strong>：假设目标可由特征的线性组合近似：ŷ = b₀ + b₁x₁ + … + b<sub>p</sub>x<sub>p</sub>；用<strong>最小二乘法（least squares）</strong>确定系数——取使<strong>残差平方和最小</strong>的那组系数，有闭式解（正规方程）。<br>
+  <span class="src">通俗版（翻译）：找一条直线/平面，每个点竖着量到线的差，平方加总，谁最小用谁。</span>
+</div>
+<p>「拟合一条线」不是玄学：把每个样本的「预测减真实」平方后加总，最小二乘法挑出让总分最小的那组系数——本质是一次<strong>最优化</strong>，sklearn 的 <code>LinearRegression</code> 替你解掉了这步。但系数只是数字，<strong>解读</strong>才是提取业务信息的关键（第五节翻给你看）。</p>
+
+<h2>二、残差：竖着量出来的差</h2>
+<div class="callout">
+  <strong>📖 定义 · 残差（residual）</strong>：第 i 个样本的<strong>观测值减去模型预测值</strong>，eᵢ = yᵢ − ŷᵢ；逐点衡量单条数据的拟合误差，是残差平方和的最小化对象。<br>
+  <span class="src">通俗版（翻译）：真实值减预测值，每个样本竖着量出来的那一小段差距。</span>
+</div>
+<p>残差有双重身份：既是被最小化的<strong>对象</strong>，又是拟合后的<strong>诊断材料</strong>（第六节）——铺开看一眼，常能看出分数看不见的问题。注意残差不是「真误差」：真误差相对真实规律而言永远看不到，手上只有残差这个估计。</p>
+
+<h2>三、系数解读：其他特征不变时，该特征每 +1 单位 y 变多少</h2>
+<p>用 8 个订单级特征预测订单金额（清洗后 18,532 张订单），按 58 课铁律先切分再 fit（70/30，random_state=42），测试集 <strong>R² = 0.788</strong>：</p>
+<pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+df = pd.read_csv("D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv", parse_dates=["InvoiceDate"])
+df = df[~df["InvoiceNo"].astype(str).str.startswith("C")]
+df = df[(df["Quantity"] &gt; 0) &amp; (df["UnitPrice"] &gt; 0)]
+df["amount"] = df["Quantity"] * df["UnitPrice"]
+df["inv"] = df["InvoiceNo"].astype(str)
+inv = df.groupby(["inv","CustomerID"]).agg(
+    total=("amount","sum"),
+    n_items=("StockCode","nunique"),
+    n_lines=("StockCode","size"),
+    qty=("Quantity","sum"),
+    avg_price=("UnitPrice","mean"),
+    date=("InvoiceDate","first"),
+    country=("Country","first")).reset_index()
+inv["hour"], inv["month"], inv["dow"] = inv["date"].dt.hour, inv["date"].dt.month, inv["date"].dt.dayofweek
+inv["is_UK"] = (inv["country"] == "United Kingdom").astype(int)
+X_cols = ["n_items","n_lines","qty","avg_price","hour","month","dow","is_UK"]
+Xtr, Xte, ytr, yte = train_test_split(inv[X_cols], inv["total"], test_size=0.30, random_state=42)
+m = LinearRegression().fit(Xtr, ytr)
+print("R2 test=%.3f" % m.score(Xte, yte))   # → 0.788
+for c, b in zip(X_cols, m.coef_): print("%-10s %8.2f" % (c, b))  # → 系数表见下
+</code></pre>
+<table>
+<thead><tr><th>特征</th><th>系数</th><th>每 +1 单位时订单金额变化（其他特征不变）</th></tr></thead>
+<tbody>
+<tr><td><code>n_items</code>（商品种类数）</td><td class="good">+13.30</td><td>多买一种商品，订单约贵 £13.30</td></tr>
+<tr><td><code>n_lines</code>（明细行数）</td><td class="bad">−11.31</td><td>❓ 多一行反而更便宜？第五节拆招</td></tr>
+<tr><td><code>qty</code>（总件数）</td><td>+1.56</td><td>每多 1 件 +£1.56</td></tr>
+<tr><td><code>avg_price</code>（平均单价）</td><td>+1.65</td><td>平均单价每高 £1，订单贵 £1.65</td></tr>
+<tr><td><code>hour</code> / <code>month</code> / <code>dow</code></td><td>+1.74 / +3.85 / +2.59</td><td>时间特征，量级小</td></tr>
+<tr><td><code>is_UK</code>（是否英国）</td><td>−19.41</td><td>英国订单平均比非英国便宜 £19.41</td></tr>
+</tbody>
+</table>
+<p>截距 −38.71 无业务含义，不解读。<strong>解读示范（<code>qty</code>）</strong>：+1.56——其他不变时每多买 1 件，预测金额平均高 £1.56，符号合常识、量级合理。解读三步：① 符号合常识 → ② 量级不离谱 → ③ 才谈用系数汇报；表里 −11.31 就死在第一步。</p>
+
+<h2>四、R² 高不代表好</h2>
+<div class="callout">
+  <strong>📖 定义 · 决定系数 R²（coefficient of determination, R-squared）</strong>：R² = 1 − SSE/SST，即 1 −（残差平方和）/（总平方和，围绕均值）；衡量模型比「只预测均值」多解释了目标方差的多大比例。<br>
+  <span class="src">通俗版（翻译）：基准是「无脑猜平均值」：R²=0 和瞎猜打平，R²=1 全中，可为负——比瞎猜还差。</span>
+</div>
+<p>为什么 0.788 仍要留心眼：订单金额<strong>中位数 £303.0</strong>、均值 £480.9，少数巨型订单（p99 = £3,849，最大 £168,469.6）把方差撑得极大——平方类指标被大单主导，对「每张订单差多少钱」帮助有限；更贴业务的是 <strong>MAE £162.4</strong>，约中位数订单的一半。且 R² 对加特征不设门槛，所以 R² 高 ≠ 每个系数都可解读——本课模型表里就躺着方向反常的系数。</p>
+
+<h2>五、多重共线性：两个孪生特征把系数掰弯</h2>
+<div class="callout">
+  <strong>📖 定义 · 多重共线性（multicollinearity）</strong>：回归模型中<strong>特征之间高度相关</strong>，使最小二乘系数估计的方差增大、对样本扰动敏感，表现为系数不稳定、难以单独解释；模型整体预测力未必受损。<br>
+  <span class="src">通俗版（翻译）：两个特征说的几乎是同一句话，模型分不清功劳算谁的，系数互相挤、甚至挤成反号。</span>
+</div>
+<p>本数据有一对天然孪生：商品种类数 <code>n_items</code> 与明细行数 <code>n_lines</code> 相关系数 <strong>0.997</strong>（多数订单一行就是一件商品）。单放和同放对比（同一切分）：</p>
+<table>
+<thead><tr><th>模型</th><th>测试 R²</th><th>系数</th></tr></thead>
+<tbody>
+<tr><td>只放 <code>n_lines</code></td><td>0.057</td><td class="good">+9.10</td></tr>
+<tr><td>只放 <code>n_items</code></td><td>0.063</td><td class="good">+9.89</td></tr>
+<tr><td>两个同放</td><td>0.084</td><td class="bad">n_lines = −61.87，n_items = +74.18</td></tr>
+<tr><td>全模型（8 特征）</td><td>0.788</td><td class="bad">n_lines = −11.31（n_items = +13.30）</td></tr>
+</tbody>
+</table>
+<p>机制拆解：两列信息几乎重复，模型只「需要」一份；为区分两列，系数被推到巨大且相反，实际表达的是「两列的差值」而非各自业务效应。全模型里同一机制把 n_lines 压成 −11.31：开头系数表那句「多一行反而便宜 £11」不是业务规律，是共线性的伤。跨种子验证（0/1/2/42）：n_lines 系数 −7.41 ~ −11.59，稳定为负——不是运气，是结构。</p>
+<div class="callout">
+  <strong>📌 判断规则</strong>：症状 = <strong>系数符号反常</strong>或<strong>不稳</strong>（换种子大幅跳动）；诊断 = 相关矩阵找成对高相关，VIF（variance inflation factor，方差膨胀因子）&gt; 10 提示严重共线性——本数据 n_items/n_lines 的 VIF 为 160.5 / 160.6，其余约 0.4~1.0。药方 = <strong>二选一</strong>（留一个），或改用岭回归（ridge）等正则化稳住系数。预测分数几乎不受损（0.057→0.084 只是小涨）——共线性毁的是<strong>解读</strong>，不是分数。</div>
+
+<h2>六、残差图：让问题自己现形</h2>
+<p>把测试集（5,560 张订单）按预测值分桶看残差标准差（pred&lt;100 桶含极少数负预测；标准差用样本口径 ddof=1）（全模型，random_state=42）：</p>
+<table>
+<thead><tr><th>预测金额区间</th><th>订单数</th><th>残差标准差</th></tr></thead>
+<tbody>
+<tr><td>预测 &lt; £100</td><td>895</td><td>£61.8</td></tr>
+<tr><td>£100–300</td><td>2,022</td><td>£106.6</td></tr>
+<tr><td>£300–1000</td><td>2,207</td><td>£222.3</td></tr>
+<tr><td>预测 &gt; £1000</td><td>436</td><td class="bad">£1,418.7</td></tr>
+</tbody>
+</table>
+<p>预测值越大残差越散（预测值与绝对残差相关 = <strong>0.690</strong>）——教科书级<strong>喇叭形</strong>：大单误差约是小单的 22 倍（1,418.7 / 62.5），R² 看不见的分层一眼现形。理想残差图：围绕 0 <strong>随机散布</strong>、无形状。三种异常：<strong>喇叭形</strong>（误差随预测值放大；药方是对 y 取对数再回归）、<strong>弯曲</strong>（U 形/弧形——线性假设不够，补非线性项或换模型）、<strong>系统性偏移</strong>（某段整体偏正/偏负）。看形状，不看个别大点。</p>
+
+<h2>动手任务（20 分钟）</h2>
+<ol class="steps">
+<li>用解释器 <code>C:/Users/C1838/AppData/Local/Programs/Python/Python311/python.exe</code> 跑通第三节基线（数据集 <code>D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv</code>），对上 <strong>R²≈0.788</strong>，打印完整系数表。</li>
+<li>解读 <code>qty</code> 系数 +1.56（符号、量级各一句）；用 MAE £162.4 与中位数 £303.0 对比 R²=0.788，写两句「高 R² 的另一面」。</li>
+<li>复现共线性：只放 <code>n_lines</code>（+9.10）→ 双特征（−61.87/+74.18）→ 全模型（−11.31）；打印 <code>inv[["n_items","n_lines"]].corr()</code> 对上 0.997。</li>
+<li>换 random_state=0/1/2 重跑全模型，记录 n_lines 系数（−7.41 ~ −11.59 附近），确认系数不稳是结构不是运气。</li>
+<li>残差喇叭形：预测值分桶统计残差标准差，复现 corr(pred,|resid|)≈0.690；对 y 取 <code>np.log1p</code> 重跑，看是否缓解。</li>
+</ol>
+
+<div class="callout green">
+  <strong>🎯 本课核心结论：</strong>线性回归 = 一次最优化：找残差平方和最小的系数。系数 =「其他特征不变时该特征每 +1 单位 y 变多少」——解读前先问：特征之间是否在说重复的话？共线性毁的是解读不是分数；R² 高不等于系数都可解读。残差图随机散布 = OK，喇叭形/弯曲/偏移 = 有问题。
+</div>
+
+<h2>本课学了什么</h2>
+<ul>
+<li>✅ <strong>线性回归=最优化</strong>：最小二乘找残差平方和最小的系数；残差既是最小化对象也是诊断材料</li>
+<li>✅ <strong>系数解读三步</strong>：符号 → 量级 → 才谈使用；前提是「其他特征不变」</li>
+<li>✅ <strong>R² = 1 − SSE/SST</strong>：高不代表好——长尾里少数大单左右总分，MAE £162.4 才贴业务</li>
+<li>✅ <strong>共线性实测</strong>：corr 0.997 两列同放，n_lines +9.10 → −11.31；VIF 160.5；药方二选一或岭回归</li>
+<li>✅ <strong>残差图</strong>：随机散布 = OK；喇叭形（corr 0.690）/弯曲/偏移 = 有问题</li>
+</ul>
+
+<h2>🤔 小测</h2>
+<p>业务同事解读系数表时发现：<code>n_items</code>（商品种类数）系数 +13.30，<code>n_lines</code>（明细行数）系数 −11.31，两者相关 0.997。他准备向领导汇报「多一行明细反而拉低订单金额」。你的第一反应？</p>
+<ol type="A">
+  <li>汇报没问题——系数是模型算出来的，数字不会骗人</li>
+  <li>删掉 R² 低的那个特征，剩下的系数解读就稳了</li>
+  <li>两个特征相关 0.997，属于多重共线性——同放时系数互相挤甚至反号，二选一后再解读</li>
+  <li>把两个特征都除以 100 缩放后再重跑，系数方向就会正常</li>
+</ol>
+<p>（答案见底部）</p>
+
+<div class="nav-links">
+  <a href="0060-sklearn-overview.html">← 上一课：sklearn 全景观</a>
+  <a href="0062-regularization-ridge-lasso.html">下一课：正则化 →</a>
+  <a href="../reference/glossary.html">📖 术语表</a>
+</div>
+<hr style="margin-top:2.5rem;border:none;border-top:1px dashed var(--border);">
+<p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);"><strong>小测答案：C。</strong>两特征 0.997 相关，是多重共线性典型场景：模型分不清功劳归谁，系数挤成反号（实测 n_lines 单独 +9.10，同放 −11.31），此时系数表达的是「两列的差值」而非业务效应，直接汇报必然误导。二选一后再解读，或改用岭回归。<br>
+A 错：共线性下系数反映的是重复信息怎么分账——数字不会骗人，但<strong>数字会被结构掰弯</strong>。<br>
+B 错：删错依据。R² 低是预测贡献小，n_lines 的问题是共线性不是预测力。<br>
+D 错：两列同除 100，相关仍是 0.997——缩放只改量纲治不了相关性，方向照旧反。</p>
+
+</body>
+</html>

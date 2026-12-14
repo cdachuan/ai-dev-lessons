@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0063 · 逻辑回归：线性模型的分类变形记</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2563eb;
+    --bg: #fafafa;
+    --border: #e5e5e5;
+    --highlight: #fef3c7;
+    --code-bg: #f4f4f5;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.8; color: var(--text); background: var(--bg);
+    max-width: 720px; margin: 0 auto; padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 800; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem; font-weight: 700;
+    margin-top: 2.2rem; margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+  p, li { margin-bottom: 0.8rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85em; background: var(--code-bg);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  pre {
+    background: #1e1e2e; color: #cdd6f4;
+    padding: 1rem 1.2rem; border-radius: 8px;
+    overflow-x: auto; font-size: 0.85rem;
+    line-height: 1.6; margin: 1rem 0 1.5rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .callout {
+    background: var(--highlight); border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1rem; margin: 1.2rem 0;
+    border-radius: 0 6px 6px 0; font-size: 0.95rem;
+  }
+  .callout strong { color: #92400e; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--green); }
+  .callout.green strong { color: #166534; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout.red strong { color: #991b1b; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .nav-links { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .nav-links a { margin-right: 1rem; }
+  .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+  .steps { counter-reset: step; }
+  .steps li { counter-increment: step; list-style: none; padding-left: 2.2rem; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    background: var(--accent); color: white;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .good { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+  .src { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>📈 逻辑回归：线性模型的分类变形记</h1>
+<p class="meta">第 0063 课 · 选修线四 <span class="tag">机器学习 · 分类入门</span> · 25 分钟</p>
+<div class="callout green">
+  <strong>🎯 本课目标：</strong>线性回归为什么不能直接分类、Sigmoid 怎么压成概率；用 3,370 名客户跑流失预测第一版（acc 66.7%），并踩一个 99.9% 的假坑。</div>
+
+<h2>一、线性回归拟合 0/1，为什么不行</h2>
+<p>61 课的线性回归输出 <code>z = β₀ + β₁x₁ + …</code> 是<strong>无界直线</strong>：x 再大点就能冲出 1 或跌破 0。分类要的是<strong>概率</strong>。修法：z 不动，<strong>出口加压缩闸门</strong>。</p>
+<div class="callout">
+  <strong>📖 定义 · Sigmoid 函数（sigmoid）</strong>：σ(z) = 1/(1+e<sup>−z</sup>)，把任意实数 z 单调压缩到 (0,1)：z 越大越近 1，越小越近 0，z=0 时恰为 0.5。<br>
+  <span class="src">通俗版：只出不进的闸门——什么数进去，出来都是 0 到 1 的概率。</span>
+</div>
+<div class="callout">
+  <strong>📖 定义 · 逻辑回归（logistic regression）</strong>：先用线性组合 z = β₀ + Σβᵢxᵢ 打分，再经 Sigmoid 输出正类概率 P(y=1|x) = σ(z)，系数由最大化似然估计。<br>
+  <span class="src">通俗版：线性回归算「分数」，逻辑回归翻成「可能性」。名字带「回归」，干的却是分类。</span>
+</div>
+<p>60 课的 <code>LogisticRegression</code> 就是这个结构。</p>
+
+<h2>二、输出是概率，类别靠阈值切</h2>
+<div class="callout">
+  <strong>📖 定义 · 决策阈值（decision threshold）</strong>：把概率转成类别的分界线——P ≥ 阈值判正类（1），否则判负类（0）。sklearn 的 <code>predict</code> 默认 0.5，<code>predict_proba</code> 给阈值前的原始概率。<br>
+  <span class="src">通俗版：模型打的是「把握有多大」，阈值是「多少把握才算数」的及格线。</span>
+</div>
+<p>关键：<strong>挪阈值，概率一个不变，变的是判类结果</strong>；召回与误报是此消彼长的天平。量化（混淆矩阵、ROC）见 66 课。</p>
+
+<h2>三、系数怎么读：几率的乘法因子</h2>
+<div class="callout">
+  <strong>📖 定义 · 几率与几率比（odds / odds ratio）</strong>：几率 odds = p/(1−p)，即「发生 : 不发生」的比值。逻辑回归里特征每 +1 单位，几率乘以 exp(β)——即几率比。<br>
+  <span class="src">通俗版：exp(β)=0.7 表示该特征每多一份，「是」对「否」的赔率打七折。</span>
+</div>
+<div class="callout">
+  <strong>📌 读系数的坑</strong>：exp(β) 按「+1 原始单位」算，「多 1 天」和「多 1 英镑」没法比；比影响力用标准化系数或换算业务量级。
+</div>
+
+<h2>四、实战：客户流失预测第一版</h2>
+<p><strong>口径写死</strong>：数据 <code>D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv</code>（清洗后 530,104 行，同 58/60 课）。<strong>观察日 T0 = 2011-09-10</strong>（末日 2011-12-09 前 90 天）。R/F/M 只用 T0 前的购买：R=距上次购买天数，F=订单数，M=累计金额。<strong>标签</strong> = T0 后 90 天无购买 = 1；3,370 人，流失率 43.00%。</p>
+<div class="callout red">
+  <strong>🚨 先踩一个坑（真实发生）</strong>：第一版标签写成「快照日起 90 天无购买」，R 也从快照日算——acc <span class="bad">99.92%</span>、AUC <span class="bad">1.0000</span>。机制：标签就是「R &gt; 90」，R 一进场答案已在题干。教训：<strong>特征只能用标签之前的数据</strong>。</div>
+<pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+
+df = pd.read_csv("D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv", parse_dates=["InvoiceDate"])
+df = df[~df["InvoiceNo"].astype(str).str.startswith("C")]
+df = df[(df["Quantity"] &gt; 0) &amp; (df["UnitPrice"] &gt; 0)]
+df["amount"] = df["Quantity"] * df["UnitPrice"]
+d = df[df["CustomerID"].notna()]
+snap = d["InvoiceDate"].max()          # 快照日 2011-12-09
+T0 = snap - pd.Timedelta(days=90)      # 观察日 2011-09-10
+past, fut = d[d["InvoiceDate"] &lt; T0], d[d["InvoiceDate"] &gt; T0]
+cust = pd.DataFrame({
+    "recency_days": (T0 - past.groupby("CustomerID")["InvoiceDate"].max()).dt.days,
+    "frequency":    past.groupby("CustomerID")["InvoiceNo"].nunique(),
+    "monetary":     past.groupby("CustomerID")["amount"].sum()}).dropna()
+cust["churn"] = fut.groupby("CustomerID").size().reindex(cust.index).isna().astype(int)
+
+X, y = cust[["recency_days", "frequency", "monetary"]], cust["churn"]
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.30, random_state=42, stratify=y)
+m = LogisticRegression(max_iter=2000).fit(Xtr, ytr)
+p = m.predict_proba(Xte)[:, 1]
+print("acc=%.4f AUC=%.4f" % (((p &gt;= 0.5) == yte).mean(), roc_auc_score(yte, p)))
+print(dict(zip(X.columns, m.coef_[0].round(4))))</code></pre>
+<p>训练 2,359 / 测试 1,011。真实成绩（基线「全猜流失」43.0%）：<strong>acc 0.6667、AUC 0.7214</strong>——排序远好于瞎猜，离好用还远。</p>
+<h3>系数的真实解读</h3><table>
+<thead><tr><th>特征</th><th>β（原始）</th><th>exp(β)（每+1单位）</th><th>β（标准化后）</th></tr></thead>
+<tbody>
+<tr><td>recency_days（距上次购买天数）</td><td>+0.0039</td><td>1.0039</td><td>+0.316</td></tr>
+<tr><td>frequency（订单数）</td><td>−0.3668</td><td>0.6929</td><td>−2.131</td></tr>
+<tr><td>monetary（累计金额£）</td><td>−0.0000086</td><td>0.9999914</td><td>−0.062</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Recency 为正</strong>：每 30 天没买，流失几率 ×e<sup>30×0.0039</sup>≈<strong>1.123</strong>。</li>
+<li><strong>Frequency 为负</strong>：每多 1 单，几率 ×<strong>0.693</strong>；实测只买 1 单流失率 <strong>62.2%</strong>，≥2 单 <strong>30.0%</strong>。</li>
+<li><strong>Monetary 为负</strong>：每多 £100，几率 ×0.99914——方向对（花得多不易流失）但微弱；实测 ≤£300 流失率 <strong>61.4%</strong>，&gt;£1000 <strong>21.1%</strong>。</li>
+</ul>
+
+<h2>五、调阈值：0.3 / 0.5 / 0.7 的真实变化</h2>
+<p>同模型同概率，只挪及格线（测试集 1,011 人）：</p>
+<table>
+<thead><tr><th>阈值</th><th>判为流失人数</th><th>召回率</th><th>误报率</th><th>准确率</th></tr></thead>
+<tbody>
+<tr><td>0.3</td><td>740</td><td class="good">89.4%</td><td class="bad">60.9%</td><td>60.7%</td></tr>
+<tr><td>0.5</td><td>460</td><td>64.1%</td><td>31.4%</td><td class="good">66.7%</td></tr>
+<tr><td>0.7</td><td>60</td><td class="bad">8.3%</td><td class="good">4.2%</td><td>58.2%</td></tr>
+</tbody>
+</table>
+<p>0.3：九成真流失进名单，六成好客户也发券；0.7：91.7% 真流失漏掉。<strong>这是业务题</strong>。</p>
+
+<h2>动手任务（20 分钟）</h2>
+<p>数据 <code>D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv</code>，脚本 <code>D:/学习/ai-dev/lessons/code/lesson63_logreg_churn.py</code>，解释器 <code>C:/Users/C1838/AppData/Local/Programs/Python/Python311/python.exe</code>。</p>
+<ol class="steps">
+  <li>跑通脚本，对上 <strong>acc≈0.6667、AUC≈0.7214</strong> 与三行系数。</li>
+  <li>故意犯错：R 改用快照日 <code>snap</code> 算（标签不变），看分数飙升并解释它从哪偷来。</li>
+  <li>补 StandardScaler（只对训练集 fit），把 F 的 exp(β)≈0.119 翻成业务话。</li>
+  <li>阈值扩到 0.4 / 0.6 补进表格，确认天平方向。</li>
+</ol>
+<div class="callout green">
+  <strong>🎯 本课核心结论：</strong>逻辑回归 = 线性打分 + Sigmoid 压缩，名字带回归、干的是分类。输出<strong>概率</strong>，类别由阈值（默认 0.5）切；挪阈值就是「抓得全」与「错杀少」的交易。系数按几率比读：每 +1 单位，几率 ×exp(β)。
+</div>
+
+<h2>本课学了什么</h2>
+<ul>
+<li>✅ <strong>越界问题</strong>：直线无界、概率有界，Sigmoid 是闸门</li>
+<li>✅ <strong>概率 vs 类别</strong>：<code>predict_proba</code> 给概率，<code>predict</code> 按阈值切</li>
+<li>✅ <strong>真实成绩</strong>：acc 0.6667 / AUC 0.7214（基线 0.4300）；泄漏版 99.92% 是假的</li>
+</ul>
+<h2>🤔 小测</h2>
+<p>运营同事说：「挽留券很便宜，错过真流失客户亏大了，把流失模型阈值从 0.5 调到 0.3 吧。」会发生什么？</p>
+<ol type="A">
+  <li>召回率下降，误报率上升——把握小的样本被放弃了</li>
+  <li>模型重新计算所有概率，整体分布右移，抓得更准</li>
+  <li>召回率上升，误报率也上升——更多没流失的客户被错判进挽留名单</li>
+  <li>没有任何变化——准确率由 AUC 决定，与阈值无关</li>
+</ol>
+<p>（答案见底部）</p>
+<div class="nav-links">
+  <a href="0062-regularization-ridge-lasso.html">← 上一课：正则化：岭回归与 Lasso</a>
+  <a href="0064-decision-tree-random-forest.html">下一课：决策树与随机森林 →</a>
+  <a href="../reference/glossary.html">📖 术语表</a>
+</div>
+<hr style="margin-top:2.5rem;border:none;border-top:1px dashed var(--border);">
+<p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);"><strong>小测答案：</strong>C。<strong>阈值只挪及格线，概率一个不变</strong>：0.5→0.3，把握更小的样本也过线判「流失」，真流失抓得更多（召回 64.1%→89.4%），错杀同步膨胀（误报 31.4%→60.9%）。<br>
+A 错：方向反了，阈值降低只判出更多正类。<br>
+B 错：改阈值不动模型，概率不变。<br>
+D 错：阈值决定判类，三档准确率就是证据。</p>
+
+
+</body>
+</html>

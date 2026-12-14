@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0062 · 正则化 Ridge/Lasso：给系数戴上紧箍咒</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #555;
+    --accent: #2563eb;
+    --bg: #fafafa;
+    --card-bg: #fff;
+    --border: #e5e5e5;
+    --highlight: #fef3c7;
+    --code-bg: #f4f4f5;
+    --green: #16a34a;
+    --red: #dc2626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--bg);
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; font-weight: 800; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem; font-weight: 700;
+    margin-top: 2.2rem; margin-bottom: 0.8rem;
+    padding-bottom: 0.3rem; border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.6rem; }
+  p, li { margin-bottom: 0.8rem; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    font-size: 0.85em; background: var(--code-bg);
+    padding: 0.15em 0.4em; border-radius: 4px;
+  }
+  pre {
+    background: #1e1e2e; color: #cdd6f4;
+    padding: 1rem 1.2rem; border-radius: 8px;
+    overflow-x: auto; font-size: 0.85rem;
+    line-height: 1.6; margin: 1rem 0 1.5rem;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .callout {
+    background: var(--highlight); border-left: 4px solid #f59e0b;
+    padding: 0.8rem 1rem; margin: 1.2rem 0;
+    border-radius: 0 6px 6px 0; font-size: 0.95rem;
+  }
+  .callout strong { color: #92400e; }
+  .callout.green { background: #f0fdf4; border-left-color: var(--green); }
+  .callout.green strong { color: #166534; }
+  .callout.red { background: #fef2f2; border-left-color: var(--red); }
+  .callout.red strong { color: #991b1b; }
+  blockquote {
+    border-left: 3px solid var(--accent); padding-left: 1rem;
+    color: var(--muted); margin: 1rem 0; font-style: italic;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.8rem; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  .nav-links { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+  .nav-links a { margin-right: 1rem; }
+  .tag { display: inline-block; background: #dbeafe; color: #1e40af; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; }
+  .flow { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; background: var(--card-bg); }
+  .flow h3 { margin-top: 0; }
+  .arrow { font-family: "JetBrains Mono", "Consolas", monospace; font-size: 0.82rem; color: var(--muted); display: block; margin: 0.5rem 0 0.7rem; }
+  .steps { counter-reset: step; }
+  .steps li { counter-increment: step; list-style: none; padding-left: 2.2rem; position: relative; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 0;
+    background: var(--accent); color: white;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .good { color: var(--green); font-weight: 600; }
+  .bad { color: var(--red); font-weight: 600; }
+  .src { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>🧲 正则化 Ridge/Lasso：给系数戴上紧箍咒</h1>
+<p class="meta">第 0062 课 · 选修线四 <span class="tag">机器学习 · 正则化</span> · 预计 25 分钟</p>
+<div class="callout green">
+  <strong>🎯 本课目标：</strong>本课换一个更贴业务的<b>客户级</b>任务（首单信息 → 预测客户全年消费）：不解约束系数就飞到 1,984、测试集 R² = <strong class="bad">−1.198</strong>；L2 一压变 <strong class="good">+0.076</strong>，L1 把 2 个特征压到 0。
+</div>
+<h2>一、为什么不管不行：系数会飞</h2>
+<blockquote>
+  <strong>📖 官方定义 · 正则化（regularization）</strong>：在损失函数中加入对模型复杂度（如系数大小）的惩罚项，以约束参数、抑制过拟合的技术。<br>
+  <span class="src">通俗版（翻译）：得分是工资，系数大小是罚款——想拿满工资，手别伸太长。</span>
+</blockquote>
+<p>普通线性回归的损失函数只有「预测误差」，特征量纲又没对齐时，模型为把误差抠掉一点，可以把系数调到任意大、互相抵消去追噪声。实测（4,338 客户切 3,036/651/651，未做标准化）：</p>
+<pre><code>train R² = 0.073   val R² = 0.224   test R² = -1.198
+系数: total=1983.9  n_items=-754.8  qty=272.3  hour=-119.2  month=575.5  dow=32.6  is_UK=-515.6</code></pre>
+<p>最大 |系数| 1,983.9：<code>total</code> 每高 1 个标准差（£529），预测的全年消费就抬高 £1,984——而客户全年消费均值才 £2,054。惩罚项就是给「系数没有上限」装门禁：<strong>新损失 = 误差项 + λ × 惩罚项。⚠️ 注意：本课任务与 61 课（订单级金额）<b>不是同一个任务</b>，两课分数不能横向比较——换任务后先看清「预测什么」，这是回归分析第一句该问的话</strong>。</p>
+<h2>二、Ridge 与 Lasso：一个整体压小，一个压到归零</h2>
+<blockquote>
+  <strong>📖 官方定义 · Ridge 回归（ridge regression）</strong>：sklearn <code>linear_model.Ridge</code>，在最小二乘损失上叠加 L2 惩罚 <code>alpha * ||w||²₂</code>（系数平方和），实现参数收缩（shrinkage）。<br>
+  <span class="src">通俗版（翻译）：人人都挨罚，谁大罚得多——系数一起缩，没人被清零。</span>
+</blockquote>
+<blockquote>
+  <strong>📖 官方定义 · Lasso 回归（lasso regression）</strong>：sklearn <code>linear_model.Lasso</code>，叠加 L1 惩罚 <code>alpha * ||w||₁</code>（系数绝对值之和），能把部分系数压到恰好 0。<br>
+  <span class="src">通俗版（翻译）：罚款按绝对值累加，有的系数罚到 0——开除。</span>
+</blockquote>
+<p>为什么 L1 能压到 0？几何直觉：L2 允许区域是<strong>圆</strong>——光滑，几乎不碰坐标轴，系数只会「变小」。L1 允许区域是<strong>菱形</strong>——<strong>角点落在坐标轴上</strong>；最优解常撞角点，撞上即「其他坐标全为 0」。L1 天然筛特征。</p>
+<blockquote>
+  <strong>📖 官方定义 · 偏差-方差权衡（bias-variance tradeoff）</strong>：泛化误差可分解为偏差（bias，假设太简单导致系统性偏离）与方差（variance，对训练样本扰动过于敏感）；约束越强偏差越大、方差越小，反之亦然。<br>
+  <span class="src">通俗版（翻译）：管太死=欠拟合学不到；放太开=过拟合背噪声。</span>
+</blockquote>
+
+<h2>三、λ/α：紧箍咒松紧旋钮</h2>
+<p>sklearn 里这个旋钮叫 <code>alpha</code>，教科书叫 λ。<strong>越大→惩罚越重→系数越小、欠拟合↑；越小→接近普通回归、过拟合↑</strong>。</p>
+<table>
+<thead><tr><th>alpha</th><th>训练 R²</th><th>验证 R²</th><th>测试 R²</th><th>最大 |系数|</th></tr></thead>
+<tbody>
+<tr><td>0.01</td><td>0.073</td><td>0.224</td><td class="bad">-1.198</td><td>1,983.9</td></tr>
+<tr><td>1,000</td><td>0.069</td><td>0.168</td><td class="bad">-0.775</td><td>1,206</td></tr>
+<tr><td>10,000</td><td>0.070</td><td>0.070</td><td class="good">+0.076</td><td>404</td></tr>
+<tr><td>100,000</td><td>0.068</td><td>0.010</td><td>0.046</td><td>58</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>训练 R² 几乎不动</strong>：alpha 压的是系数，不是模型表达力。</li>
+<li><strong>测试 R² 从 -1.198 爬到 +0.076</strong>：系数 1,984→404，不再背噪声——<strong>加了惩罚分数反而涨</strong>。</li>
+<li><strong>alpha=100,000 验证 R² 掉到 0.010</strong>：压过头，偏差接管。</li>
+</ul><div class="callout">
+  <strong>📌 为什么 R² 会是负的？</strong>零分基准是「闭着眼猜均值」。负分=比瞎猜还差——系数飞大后，错误被放大得比乱猜还离谱。
+</div>
+
+<h2>四、Lasso 的特征筛选：真实压到 0</h2>
+<p>同一任务换 LassoCV，真实输出：</p>
+<pre><code>LassoCV 最优 alpha = 142.5103
+train R² = 0.072   val R² = 0.211   test R² = -0.857
+系数: total=1854.5  n_items=-532.9  qty=181.3  hour=-0.0  month=411.8  dow=0.0  is_UK=-388.4
+被压到 0 的特征: ['hour', 'dow']</code></pre>
+<p>Lasso 判定：hour、dow 对预测全年消费<strong>没有独立价值</strong>——不是变小，是<strong>精确归零</strong>（Ridge 只会压成小数）。alpha 拧紧时特征被<strong>逐个淘汰</strong>：alpha=100 时 dow 先被压没（剩 6 个，R²=-0.953）；alpha=1,000 只剩 <code>total</code>、R²=0.024，压太狠连有价值特征也误杀。</p>
+<h2>五、RidgeCV/LassoCV 最优 α 与基线对比</h2>
+<table>
+<thead><tr><th>模型</th><th>alpha</th><th>训练 R²</th><th>验证 R²</th><th>测试 R²</th><th>最大 |系数|</th><th>归零特征</th></tr></thead>
+<tbody>
+<tr><td>LinearRegression（无约束）</td><td>—</td><td>0.073</td><td>0.224</td><td class="bad">-1.198</td><td>1,983.9</td><td>0</td></tr>
+<tr><td>RidgeCV</td><td>1,000</td><td>0.069</td><td>0.168</td><td>-0.775</td><td>1,205.5</td><td>0</td></tr>
+<tr><td>LassoCV</td><td>142.5</td><td>0.072</td><td>0.211</td><td>-0.857</td><td>1,854.5</td><td class="good">hour、dow</td></tr>
+</tbody>
+</table>
+<p><strong>诚实解读：</strong>CV 选的 alpha 保守，测试集仍是负分——但收益是看懂<strong>系数和泛化的关系</strong>：约束收紧系数变小，泛化才改善（alpha=10,000 即明证）。CV 选的 alpha 不保证最优，要扩网格；L1/L2 对量纲敏感——<strong>先 StandardScaler 再惩罚</strong>。选型：想全体降噪→Ridge；想筛特征→Lasso；纠结→ElasticNet。</p>
+<h2>动手任务（20 分钟）</h2>
+<p>数据集：<code>D:/学习/ai-dev/data/ecommerce/online_retail_2010_2011.csv</code>，解释器：<code>C:/Users/C1838/AppData/Local/Programs/Python/Python311/python.exe</code>，脚本 <code>lessons/code/lesson62_regularization_demo.py</code>。</p><ol class="steps">  <li>跑通课文脚本，对上无约束 test R² ≈ <strong>-1.198</strong>、RidgeCV alpha=1,000、LassoCV alpha≈142.5。</li>
+  <li>Ridge 网格扩到 <code>[10_000, 20_000, 50_000]</code>：测试 R² 能否越过 0？</li>
+  <li>Lasso 改 <code>alphas=np.logspace(2, 3, 20)</code>：列出每个 alpha 的非零特征数，是「逐个淘汰」还是「一起变小」？</li>
+  <li>只留 <code>total、n_items、qty</code> 重跑 RidgeCV：最优 alpha 和测试 R² 变了吗？约束强度为何要随特征数一起调？</li>
+</ol>
+
+<div class="callout green">
+  <strong>🎯 本课核心结论：</strong>正则化 = 误差项 + λ × 惩罚项；alpha 越大约束越强系数越小。Ridge(L2) 整体压小，Lasso(L1) 压到精确 0、天然筛特征；管太死欠拟合、放太开过拟合；alpha 用 CV 选，先标准化。
+</div>
+<h2>本课学了什么</h2>
+<ul>
+  <li>✅ <strong>系数会飞</strong>：无约束系数 1,984，测试 R² -1.198</li>
+  <li>✅ <strong>L2 vs L1</strong>：圆面 vs 菱形角点——Ridge 整体收缩、Lasso 精确归零</li>
+  <li>✅ <strong>alpha 旋钮</strong>：越大越紧；测试 R² 从 -1.198 爬到 +0.076（alpha=10,000）</li>
+  <li>✅ <strong>L1 筛特征</strong>：LassoCV 把 hour、dow 压到精确 0；alpha=1,000 只剩 total</li>
+  <li>✅ <strong>偏差-方差</strong>：alpha=100,000 验证 R²=0.01</li>
+</ul>
+<h2>🤔 小测</h2>
+<p>同事用 Lasso 跑完发现 7 个特征里 2 个系数是 0，建议「删掉这 2 个特征重跑 Ridge，分数肯定更好」。你的判断？</p>
+<ol type="A">
+  <li>对，特征越少模型越简单，分数一定更高</li>
+  <li>对，归零说明这两列无关，删掉后任何模型都更好</li>
+  <li>不对，L1 归零已经等于删了这 2 个特征；再手动删重跑等于换模型重新选 alpha</li>
+  <li>不对，系数为 0 说明 Lasso 没收敛，应该调大 max_iter 重跑</li>
+</ol>
+
+<div class="nav-links">
+  <a href="0061-linear-regression.html">← 上一课：线性回归</a>
+  <a href="0063-logistic-regression.html">下一课：逻辑回归 →</a>
+  <a href="../reference/glossary.html">📖 术语表</a>
+</div>
+<hr style="margin-top:2.5rem;border:none;border-top:1px dashed var(--border);">
+<p style="margin-top:1.5rem;font-size:0.85rem;color:var(--muted);"><strong>小测答案：</strong>C。<strong>L1 的「归零」就是「删掉」</strong>——惩罚项已做完筛选，再手动删重跑等于换模型，分数不保证更好。实测：删掉 hour、dow 重跑 RidgeCV，alpha 仍 1,000，测试 R² 从 -0.775 变 -0.782，反而略差。<br>
+A 错：简单≠高分，alpha=1,000 只剩 1 列时 R²=0.024。<br>
+B 错：归零只因当前 alpha 下无用，换模型或 alpha 未必；删列要重评估。<br>
+D 错：系数为 0 是菱形角点的正常解；收敛失败会报 ConvergenceWarning。</p>
+</body>
+</html>
